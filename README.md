@@ -324,7 +324,7 @@ Cada pregunta de trivia debe tener cuatro opciones, una sola respuesta correcta,
 
 <h2><a id="licencia"></a><img src="docs/readme/titulo-licencia.svg" width="100%" alt="Licencia"></h2>
 
-Copyright © 2026 **EduardoRivas25**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
+Copyright © 2026 **[EduardoRivas25](https://github.com/EduardoRivas25)**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
 
 | ✅ Puedes | 📝 Debes | 🚫 No puedes |
 |---|---|---|

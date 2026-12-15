@@ -115,6 +115,7 @@ Copia este bloque para cada recurso nuevo:
 - **Autor:** Lucide Contributors
 - **URL:** https://lucide.dev
 - **Licencia:** ISC (https://lucide.dev/license)
+- **Nota:** el icono de GitHub del pie de página (`src/components/layout/Footer.jsx`) es el trazado de versiones anteriores de Lucide, que ya no lo incluye. El logotipo es una marca de GitHub, Inc. y solo señala el enlace al perfil del autor.
 
 ### Fuentes tipográficas
 

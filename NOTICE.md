@@ -10,7 +10,7 @@
 - **Resultados de entretenimiento.** Los tests, porcentajes de compatibilidad y tarjetas son un juego. No tienen valor científico ni psicológico.
 - **Retirada de contenido.** Si eres titular de derechos y consideras que algún contenido de este proyecto te afecta, contacta con el autor a través del repositorio y será revisado y retirado si corresponde.
 
-El código y el contenido original del proyecto son de **EduardoRivas25**, bajo licencia [CC BY-NC 4.0](LICENSE): se pueden usar con fines educativos y de aprendizaje, siempre con reconocimiento al autor y nunca con fines comerciales.
+El código y el contenido original del proyecto son de **[EduardoRivas25](https://github.com/EduardoRivas25)**, bajo licencia [CC BY-NC 4.0](LICENSE): se pueden usar con fines educativos y de aprendizaje, siempre con reconocimiento al autor y nunca con fines comerciales.
 
 > Este aviso es informativo y **no constituye asesoría legal**. Si el proyecto llega a tener mucha difusión o se plantea cualquier uso comercial, conviene consultar con un profesional.
 
@@ -45,6 +45,7 @@ Si prefieres tenerlo como constante en la app (por ejemplo en `src/data/legal.js
 ```js
 export const LEGAL = {
   author: 'EduardoRivas25',
+  authorUrl: 'https://github.com/EduardoRivas25',
   year: 2026,
   license: 'CC BY-NC 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/deed.es',

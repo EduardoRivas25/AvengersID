@@ -2,7 +2,11 @@
   "name": "doomid",
   "private": true,
   "version": "0.0.0",
-  "author": "EduardoRivas25",
+  "author": {
+    "name": "EduardoRivas25",
+    "url": "https://github.com/EduardoRivas25"
+  },
+  "homepage": "https://doomid-eight.vercel.app",
   "license": "CC-BY-NC-4.0",
   "type": "module",
   "scripts": {
