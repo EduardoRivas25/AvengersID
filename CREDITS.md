@@ -1,0 +1,105 @@
+# Créditos y licencias de recursos
+
+Registro de **todos** los recursos que no son código escrito para este proyecto: imágenes, ilustraciones, iconos, fuentes, sonidos y librerías. Ningún recurso entra en el repositorio sin su entrada aquí.
+
+## Reglas de admisión
+
+Solo se admiten recursos que cumplan **una** de estas condiciones:
+
+| Tipo | Ejemplos | ¿Se admite? | Obligaciones |
+|---|---|---|---|
+| Propio | Dibujado, diseñado o generado por EduardoRivas25 | ✅ Sí | Ninguna (queda bajo la licencia del proyecto) |
+| Dominio público | CC0, Public Domain Mark | ✅ Sí | Ninguna, aunque se registra igual |
+| Licencia permisiva con atribución | CC BY 4.0, OFL 1.1 (fuentes), MIT, ISC, Apache 2.0 | ✅ Sí | Citar autor, licencia y fuente; indicar cambios |
+| Licencia no comercial | CC BY-NC 4.0 | ⚠️ Solo si se cumple la atribución y el proyecto sigue sin ánimo de lucro | Citar autor, licencia y fuente |
+| Compartir igual | CC BY-SA, CC BY-NC-SA | ⚠️ Revisar antes: obliga a licenciar la obra derivada igual | Consultar antes de añadir |
+| Sin obras derivadas | CC BY-ND, CC BY-NC-ND | ❌ No (no se puede recortar ni adaptar) | — |
+| Oficial de Marvel/Disney | Pósters, fotogramas, fotos promocionales, logotipos, capturas, arte de cómics | ❌ **Nunca** | — |
+| Sin licencia clara | Imágenes de Google, Pinterest, fondos de pantalla, fan art ajeno sin permiso | ❌ No | — |
+
+Notas:
+
+- "Lo encontré en internet" no es una licencia. Si no puedes enlazar la página donde se indica la licencia, el recurso no entra.
+- El **fan art de otras personas** solo se admite con permiso escrito del artista (guarda el enlace o captura del permiso) y aun así no puede reproducir material oficial.
+- Las **imágenes generadas con IA** se registran como propias indicando la herramienta y sus términos de uso. No se deben pedir copias de diseños oficiales (trajes, logotipos, caras de actores).
+- No se usan **fotos ni parecidos de actores** reales: además de derechos de autor, existe el derecho a la propia imagen.
+- Los recursos de `public/characters/` deben poder sustituirse cambiando un solo archivo, así que si un recurso deja de ser válido se reemplaza y se actualiza su entrada.
+
+## Plantilla por recurso
+
+Copia este bloque para cada recurso nuevo:
+
+```markdown
+### <nombre del archivo o recurso>
+- **Archivo(s):** `public/characters/ejemplo.webp`
+- **Tipo:** imagen | icono | fuente | sonido | librería
+- **Autor:** <nombre o usuario del autor>
+- **Fuente:** <nombre del sitio>
+- **URL:** <enlace exacto a la página del recurso, no a la imagen>
+- **Licencia:** <CC0 | CC BY 4.0 | OFL 1.1 | MIT | propia ...> (<enlace a la licencia>)
+- **Cambios:** <ninguno | recortado, recoloreado, vectorizado...>
+- **Fecha de alta:** AAAA-MM-DD
+- **Atribución mostrada en la app:** sí (página "Créditos") | no necesaria
+```
+
+---
+
+## Recursos registrados
+
+### Imágenes de personajes (`public/characters/`)
+
+_Aún no hay imágenes. Cada una se registrará aquí con la plantilla de arriba antes de añadirla._
+
+### Iconos y gráficos
+
+#### favicon.svg e icons.svg
+- **Archivo(s):** `public/favicon.svg`, `public/icons.svg`
+- **Tipo:** icono
+- **Autor:** plantilla de Vite (por confirmar si se sustituyen por diseños propios)
+- **Licencia:** MIT (plantilla `create-vite`)
+- **Cambios:** ninguno
+- **Nota:** se recomienda sustituirlos por un icono propio antes de publicar.
+
+#### Lucide (iconos de la interfaz)
+- **Tipo:** librería de iconos (`lucide-react`)
+- **Autor:** Lucide Contributors
+- **URL:** https://lucide.dev
+- **Licencia:** ISC (https://lucide.dev/license)
+
+### Fuentes tipográficas
+
+#### Orbitron
+- **Tipo:** fuente (`@fontsource-variable/orbitron`)
+- **Autor:** Matt McInerney y colaboradores
+- **URL:** https://fonts.google.com/specimen/Orbitron
+- **Licencia:** SIL Open Font License 1.1 (https://openfontlicense.org)
+
+#### Saira
+- **Tipo:** fuente (`@fontsource-variable/saira`)
+- **Autor:** Omnibus-Type
+- **URL:** https://fonts.google.com/specimen/Saira
+- **Licencia:** SIL Open Font License 1.1 (https://openfontlicense.org)
+
+### Librerías de código
+
+Las dependencias se rigen por sus propias licencias, incluidas en cada paquete. Principales:
+
+| Librería | Licencia |
+|---|---|
+| React, React DOM | MIT |
+| React Router | MIT |
+| Vite y @vitejs/plugin-react | MIT |
+| Tailwind CSS | MIT |
+| Framer Motion | MIT |
+| Lucide React | ISC |
+| html-to-image (fase 3) | MIT |
+
+Para ver la lista completa: `pnpm licenses list`.
+
+---
+
+## Marcas y personajes de terceros
+
+Los nombres de personajes y películas de Marvel se usan solo como referencia descriptiva. No son recursos con licencia y no pertenecen a este proyecto. Ver [NOTICE.md](NOTICE.md).
+
+> Este registro no constituye asesoría legal.

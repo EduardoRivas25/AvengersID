@@ -4,7 +4,7 @@
 
 Aplicación web interactiva donde descubres qué personaje del universo cinematográfico de Marvel se parece más a ti. Combina un test de personalidad, minijuegos y trivia, y al final genera una tarjeta de coleccionista con tu personaje, tu porcentaje de compatibilidad y tus atributos destacados. La tarjeta se puede descargar en PNG y compartir en redes sociales.
 
-> **Aviso:** este es un proyecto **fan-made, independiente y no oficial**. No tiene afiliación con Marvel Studios, Marvel Entertainment ni The Walt Disney Company, ni cuenta con su respaldo. Todos los personajes, nombres y marcas pertenecen a sus respectivos propietarios. El proyecto no tiene fines comerciales.
+> **Aviso:** este es un proyecto **fan-made, independiente y no oficial**. No tiene afiliación con Marvel Studios, Marvel Entertainment ni The Walt Disney Company, ni cuenta con su respaldo. Todos los personajes, nombres y marcas pertenecen a sus respectivos propietarios. El proyecto no tiene fines comerciales. Consulta el [aviso legal completo](NOTICE.md).
 
 ---
 
@@ -151,10 +151,30 @@ Las imágenes promocionales, los fotogramas de las películas y los logotipos of
 
 Las frases de los personajes son textos originales inspirados en ellos, no citas de las películas.
 
+Cada imagen, icono, fuente o recurso de terceros debe registrarse en [CREDITS.md](CREDITS.md) con su autor, fuente, URL y licencia antes de añadirse. Solo se admiten recursos propios, de dominio público (CC0) o con licencia compatible (CC BY, OFL, MIT...). Nunca imágenes oficiales.
+
 ## Contribuir con trivia
 
 Cada pregunta de trivia debe tener cuatro opciones, una sola respuesta correcta, una explicación breve y una fuente verificable (película y escena). Las preguntas ambiguas o dudosas se descartan.
 
 ## Licencia
 
-Por definir. El código es del autor del proyecto; los personajes y marcas de Marvel pertenecen a sus propietarios.
+Copyright © 2026 **Orbitec**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
+
+- ✅ **Puedes** usar, estudiar, copiar, modificar y compartir el código con fines **educativos, de aprendizaje o personales**.
+- 📝 **Debes** dar reconocimiento: citar a Orbitec como autor, enlazar este proyecto y la licencia, e indicar si hiciste cambios.
+- 🚫 **No puedes** usarlo con **fines comerciales o de lucro** sin permiso escrito del autor.
+
+Esta licencia **no es "open source"** en el sentido de la OSI, porque prohíbe el uso comercial. Se eligió CC BY-NC 4.0 porque es una licencia estándar, conocida y con traducción oficial al español que exige justo lo que busca el proyecto: reconocimiento y uso no comercial.
+
+La licencia **no cubre** los personajes, nombres y marcas de Marvel/Disney (ver [NOTICE.md](NOTICE.md)), ni las dependencias y recursos de terceros, que mantienen sus propias licencias (ver [CREDITS.md](CREDITS.md)).
+
+### Documentos legales
+
+| Archivo | Contenido |
+|---|---|
+| [LICENSE](LICENSE) | Licencia del código y del contenido original (CC BY-NC 4.0) |
+| [NOTICE.md](NOTICE.md) | Aviso legal fan-made y textos listos para el pie de página y la tarjeta |
+| [CREDITS.md](CREDITS.md) | Registro de créditos y licencias de imágenes, fuentes, iconos y librerías |
+
+> Esta información no constituye asesoría legal.
