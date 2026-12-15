@@ -1,17 +1,30 @@
-import SectionPage from '../components/layout/SectionPage.jsx'
-import Badge from '../components/ui/Badge.jsx'
-import Button from '../components/ui/Button.jsx'
+import { useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+import QuestionView from '../components/personality/QuestionView.jsx'
+import ResultReveal from '../components/personality/ResultReveal.jsx'
+import TestIntro from '../components/personality/TestIntro.jsx'
+import { usePersonalityTest } from '../hooks/usePersonalityTest.js'
 
+function PersonalityTest({ resultId, onRestart }) {
+  const [test, dispatch] = usePersonalityTest(resultId)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  if (test.status === 'loading') return <div className="min-h-svh" />
+  if (test.status === 'question') return <QuestionView test={test} dispatch={dispatch} />
+  if (test.status === 'result') {
+    return <ResultReveal result={test.result} instant={!test.justFinished} onRestart={onRestart} />
+  }
+  return <TestIntro test={test} dispatch={dispatch} />
+}
+
+// Cada navegación a esta página, también desde ella misma, vuelve a la portada del test.
+// Lo respondido no se pierde: se recupera del almacenamiento.
 export default function Discover() {
-  return (
-    <SectionPage
-      title="Descubre tu personaje"
-      intro="El test todavía se está forjando. Cuando abra, responderás a situaciones del universo Marvel y verás qué héroe comparte tu forma de actuar."
-      image="/images/hero.webp"
-      imageClassName="object-[78%_center]"
-      badge={<Badge>Próximamente</Badge>}
-    >
-      <Button to="/" variant="outline" className="mt-9">Volver al inicio</Button>
-    </SectionPage>
-  )
+  const { key, state } = useLocation()
+  const navigate = useNavigate()
+  const restart = () => navigate('.', { replace: true, state: null })
+  return <PersonalityTest key={key} resultId={state?.resultId} onRestart={restart} />
 }

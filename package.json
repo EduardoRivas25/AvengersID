@@ -9,10 +9,12 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.92.0",
     "react": "^19.3.1",

@@ -1,7 +1,8 @@
 export const SCHEMA_VERSION = 1
 
 export const createEmptyData = () => ({
-  results: [],
+  results: [], // Resultados del test, del más reciente al más antiguo.
+  personality: null, // Test a medias: { alias, index, answers }.
   minigames: {},
   trivia: {},
   achievements: [],

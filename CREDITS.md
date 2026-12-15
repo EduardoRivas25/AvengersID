@@ -49,7 +49,7 @@ Copia este bloque para cada recurso nuevo:
 ### Imágenes de personajes (`public/characters/`)
 
 #### Reliquias de personajes
-- **Archivo(s):** `iron-man.webp`, `capitan-america.webp`, `thor.webp`, `doctor-strange.webp`, `hawkeye.webp`, `scarlet-witch.webp`
+- **Archivo(s):** `iron-man.webp`, `capitan-america.webp`, `thor.webp`, `doctor-strange.webp`, `hawkeye.webp`, `scarlet-witch.webp`, `hulk.webp`, `black-widow.webp`, `spider-man.webp`, `loki.webp`, `sam-wilson.webp`, `star-lord.webp`, `rocket.webp`, `vision.webp`, `black-panther.webp`
 - **Tipo:** imagen
 - **Autor:** EduardoRivas25 (render 3D generado por código con ayuda de Claude)
 - **Fuente:** propia

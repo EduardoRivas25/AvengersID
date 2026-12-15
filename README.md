@@ -10,12 +10,12 @@ Aplicación web interactiva donde descubres qué personaje del universo cinemato
 
 ## Estado del proyecto
 
-🚧 **En desarrollo.** La fase 1 está lista: diseño visual, navegación y landing page. Las secciones de test, minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
+🚧 **En desarrollo.** Las fases 1 y 2 están listas: la landing page, el test de personalidad completo y el historial de resultados. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
 
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Configuración, diseño visual, navegación, landing page y responsive | Lista |
-| 2 | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | Pendiente |
+| 2 | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | Lista |
 | 3 | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | Pendiente |
 | | **Primera versión publicable (MVP)** | |
 | 4 | Cinco minijuegos e integración con el perfil | Pendiente |
@@ -32,7 +32,7 @@ Un test que combina preguntas de personalidad, decisiones narrativas y retos de 
 
 Un algoritmo de compatibilidad compara tu perfil con el de cada personaje y muestra tu resultado principal y dos alternativas. El porcentaje es determinista y está normalizado de 0 a 100: con las mismas respuestas siempre sale el mismo resultado.
 
-**Personajes:** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch, Loki, Sam Wilson, Thanos, Star-Lord, Rocket, Bucky Barnes, Vision, Ant-Man y Black Panther.
+**Personajes disponibles (15):** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch, Loki, Sam Wilson, Star-Lord, Rocket, Vision y Black Panther. Más adelante se sumarán Thanos, Bucky Barnes y Ant-Man.
 
 ### Minijuegos
 1. **Desafío de inteligencia:** acertijos, secuencias, patrones y lógica.
@@ -72,6 +72,7 @@ Tu perfil, con el personaje descubierto, el historial de resultados, los minijue
 - [Lucide React](https://lucide.dev) para los iconos
 - [html-to-image](https://github.com/bubkoo/html-to-image) para exportar las tarjetas *(fase 3)*
 - LocalStorage para guardar el progreso, con una arquitectura preparada para integrar [Supabase](https://supabase.com) más adelante
+- [Vercel Analytics](https://vercel.com/docs/analytics) para medir las visitas. Al desplegar hay que activarlo en el panel de Vercel, en la sección **Analytics** del proyecto
 
 ### Paleta
 
@@ -111,6 +112,9 @@ pnpm preview
 
 # Revisar el código con ESLint
 pnpm lint
+
+# Probar la puntuación, la compatibilidad y el almacenamiento
+pnpm test
 ```
 
 ---
