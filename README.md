@@ -10,13 +10,13 @@ Aplicación web interactiva donde descubres qué personaje del universo cinemato
 
 ## Estado del proyecto
 
-🚧 **En desarrollo.** Las fases 1 y 2 están listas: la landing page, el test de personalidad completo y el historial de resultados. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
+🚧 **En desarrollo.** Las fases 1, 2 y 3 están listas: la landing page, el test de personalidad completo, el historial de resultados, la tarjeta descargable y la página pública de cada resultado. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
 
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Configuración, diseño visual, navegación, landing page y responsive | Lista |
 | 2 | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | Lista |
-| 3 | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | Pendiente |
+| 3 | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | Lista |
 | | **Primera versión publicable (MVP)** | |
 | 4 | Cinco minijuegos e integración con el perfil | Pendiente |
 | 5 | Trivia por personaje y por película | Pendiente |
@@ -56,7 +56,9 @@ Una tarjeta de coleccionista con tu personaje, tu alias, tu porcentaje de compat
 - 1080 × 1350 (publicación vertical)
 - 1080 × 1080 (publicación cuadrada)
 
-Puedes compartirla con el menú nativo del móvil o copiar un enlace público a tu resultado.
+Puedes compartirla con el menú nativo del móvil o copiar un enlace público a tu resultado. El enlace (`/r/<código>`) lleva dentro el personaje, el porcentaje, los tres atributos, la fecha y el alias, así que funciona sin servidor ni base de datos. Cualquiera que tenga el enlace puede ver esos datos.
+
+La tarjeta se dibuja a tamaño real fuera de la pantalla y de ahí sale el PNG. La vista previa es ese mismo archivo. Para cambiar el diseño, edita `src/components/cards/CharacterCard.jsx`.
 
 ### Expedientes de S.H.I.E.L.D.
 Tu perfil, con el personaje descubierto, el historial de resultados, los minijuegos completados, las puntuaciones de trivia, las insignias y tus estadísticas. Se guarda en el navegador y no necesitas registrarte para jugar.
@@ -70,7 +72,7 @@ Tu perfil, con el personaje descubierto, el historial de resultados, los minijue
 - [Tailwind CSS](https://tailwindcss.com) v4
 - [Framer Motion](https://motion.dev) para las animaciones
 - [Lucide React](https://lucide.dev) para los iconos
-- [html-to-image](https://github.com/bubkoo/html-to-image) para exportar las tarjetas *(fase 3)*
+- [html-to-image](https://github.com/bubkoo/html-to-image) para exportar las tarjetas
 - LocalStorage para guardar el progreso, con una arquitectura preparada para integrar [Supabase](https://supabase.com) más adelante
 - [Vercel Analytics](https://vercel.com/docs/analytics) para medir las visitas. Al desplegar hay que activarlo en el panel de Vercel, en la sección **Analytics** del proyecto
 
@@ -113,9 +115,15 @@ pnpm preview
 # Revisar el código con ESLint
 pnpm lint
 
-# Probar la puntuación, la compatibilidad y el almacenamiento
+# Probar la puntuación, la compatibilidad, el almacenamiento y los códigos de resultado
 pnpm test
 ```
+
+---
+
+## Despliegue
+
+Las rutas como `/r/<código>` se resuelven en el navegador, así que el servidor debe devolver `index.html` para cualquier dirección que no sea un archivo. En Vercel ya lo hace `vercel.json`. En otro alojamiento hay que configurar la regla equivalente.
 
 ---
 

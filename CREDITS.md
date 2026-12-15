@@ -61,7 +61,7 @@ Copia este bloque para cada recurso nuevo:
 ### Ilustraciones de la web (`public/images/`)
 
 #### Fondos e ilustraciones
-- **Archivo(s):** `hero.webp`, `hero-mobile.webp`, `visor.webp`, `cubo.webp`, `archivo.webp`, `ciudad.webp`
+- **Archivo(s):** `hero.webp`, `hero-mobile.webp`, `visor.webp` (y sus halos `*-brillo.webp`), `cubo.webp`, `archivo.webp`, `ciudad.webp`
 - **Tipo:** imagen
 - **Autor:** EduardoRivas25 (render 3D generado por código con ayuda de Claude)
 - **Fuente:** propia
@@ -110,7 +110,7 @@ Las dependencias se rigen por sus propias licencias, incluidas en cada paquete. 
 | Tailwind CSS | MIT |
 | Framer Motion | MIT |
 | Lucide React | ISC |
-| html-to-image (fase 3) | MIT |
+| html-to-image | MIT |
 
 Para ver la lista completa: `pnpm licenses list`.
 

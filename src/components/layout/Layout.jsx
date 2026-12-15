@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { useLocation, useOutlet } from 'react-router'
+import ErrorBoundary from './ErrorBoundary.jsx'
 import Footer from './Footer.jsx'
 import Navbar from './Navbar.jsx'
 
@@ -34,7 +35,7 @@ export default function Layout() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
-          {outlet}
+          <ErrorBoundary>{outlet}</ErrorBoundary>
         </motion.div>
       </main>
       <Footer />

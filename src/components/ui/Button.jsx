@@ -5,7 +5,7 @@ const BASE =
 
 const VARIANTS = {
   primary:
-    'border-doom-400/50 bg-doom-600 text-white shadow-[0_0_28px_-8px_var(--color-doom-400)] hover:bg-doom-700 hover:shadow-[0_0_44px_-4px_var(--color-doom-400)]',
+    'sheen border-doom-400/50 bg-doom-600 text-white shadow-[0_0_28px_-8px_var(--color-doom-400)] hover:bg-doom-700 hover:shadow-[0_0_44px_-4px_var(--color-doom-400)]',
   outline:
     'border-doom-400/70 bg-void/40 text-white backdrop-blur-sm hover:border-doom-200 hover:bg-doom-900/80',
 }

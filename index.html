@@ -13,9 +13,33 @@
     />
     <link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin />
     <title>Avengers: Who Are You?</title>
+    <!-- Red de seguridad: si el código no llega a arrancar, React no puede mostrar el error. -->
+    <style>
+      body { background: #050706; color: #eaf1ec; }
+      #sin-carga { max-width: 34rem; margin: 0 auto; padding: 20vh 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }
+      #sin-carga h2 { font-size: 2rem; line-height: 1.15; margin: 0 0 1rem; }
+      #sin-carga a { color: #8dffa8; }
+      #root:not(:empty) ~ #sin-carga { display: none; }
+    </style>
+    <script>
+      addEventListener('error', function (event) {
+        if (event.target !== window && event.target.tagName !== 'SCRIPT') return
+        var message = document.getElementById('sin-carga')
+        if (message) message.hidden = false
+      }, true)
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="sin-carga" role="alert" hidden>
+      <h2>La página no ha podido cargar</h2>
+      <p>
+        Puede que una extensión del navegador, como un bloqueador de anuncios, haya frenado un archivo,
+        o que se haya cortado la conexión. Desactiva la extensión en esta página y vuelve a intentarlo.
+      </p>
+      <p><a href="">Volver a cargar</a></p>
+    </div>
+    <noscript><p style="padding: 20vh 1.5rem; text-align: center">Esta página necesita JavaScript para funcionar.</p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

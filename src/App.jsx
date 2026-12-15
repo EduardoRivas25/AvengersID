@@ -9,6 +9,7 @@ import Results from './pages/Results.jsx'
 import Trivia from './pages/Trivia.jsx'
 
 const Discover = lazy(() => import('./pages/Discover.jsx'))
+const PublicResult = lazy(() => import('./pages/PublicResult.jsx'))
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="minijuegos" element={<Minigames />} />
           <Route path="trivia" element={<Trivia />} />
           <Route path="resultados" element={<Results />} />
+          <Route path="r/:codigo" element={<Suspense fallback={<div className="min-h-svh" />}><PublicResult /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

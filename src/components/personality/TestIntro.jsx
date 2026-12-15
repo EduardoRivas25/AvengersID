@@ -38,7 +38,10 @@ export default function TestIntro({ test, dispatch }) {
           autoComplete="off"
           className="mt-2 block min-h-12 w-full rounded-xl border border-muted/50 bg-void/70 px-4 text-lg text-white backdrop-blur-sm focus:border-doom-400"
         />
-        <p className="mt-2 text-sm text-muted">Se guarda solo en este navegador, igual que tus respuestas.</p>
+        <p className="mt-2 text-sm text-muted">
+          Se guarda solo en este navegador, igual que tus respuestas. Aparecerá en tu tarjeta y en el enlace a tu
+          resultado si los compartes.
+        </p>
         <Button type="submit" className="mt-7 w-full sm:w-auto">
           {pending ? `Continuar en la pregunta ${test.index + 1}` : 'Empezar el test'}
           <ArrowRight aria-hidden="true" size={18} className="transition-transform group-hover:translate-x-1" />

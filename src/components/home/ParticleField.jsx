@@ -19,7 +19,7 @@ function createEmber(width, height, anywhere) {
 
 // Brasas verdes en un solo canvas. Se detiene fuera de pantalla y con la pestaña oculta,
 // y no se monta si la persona prefiere menos movimiento.
-export default function ParticleField({ className = '' }) {
+export default function ParticleField({ density = 1, className = '' }) {
   const canvasRef = useRef(null)
   const reduced = useReducedMotion()
 
@@ -42,7 +42,7 @@ export default function ParticleField({ className = '' }) {
       canvas.width = width * ratio
       canvas.height = height * ratio
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const count = width < 768 ? 34 : Math.min(110, Math.round(width / 15))
+      const count = Math.round(density * (width < 768 ? 34 : Math.min(110, width / 15)))
       embers = Array.from({ length: count }, () => createEmber(width, height, true))
     }
 
@@ -100,7 +100,7 @@ export default function ParticleField({ className = '' }) {
       document.removeEventListener('visibilitychange', sync)
       window.removeEventListener('pointermove', onPointer)
     }
-  }, [reduced])
+  }, [reduced, density])
 
   if (reduced) return null
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 size-full ${className}`} />

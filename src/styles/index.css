@@ -37,6 +37,8 @@
   --animate-drift: drift 24s ease-in-out infinite alternate;
   --animate-nudge: nudge 2.2s ease-in-out infinite;
   --animate-float: float 7s ease-in-out infinite alternate;
+  --animate-pulse-glow: pulse-glow 4.5s ease-in-out infinite;
+  --animate-scan: scan 6s ease-in-out infinite;
 
   /* Un único destello suave por ciclo: nada de parpadeo rápido */
   @keyframes storm {
@@ -53,6 +55,16 @@
   @keyframes float {
     from { transform: translateY(-8px); }
     to { transform: translateY(8px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @keyframes scan {
+    0%, 35% { transform: translateY(-25%); opacity: 0; }
+    42% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
   }
 }
 
@@ -96,6 +108,111 @@
   max-width: 96rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Destello que cruza el botón principal al pasar el cursor */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+  &:hover::before {
+    transform: translateX(100%);
+    transition: transform 0.8s var(--ease-out-soft);
+  }
+}
+
+/* Niebla verde que deriva por la portada */
+.mist {
+  background:
+    radial-gradient(38% 30% at 30% 78%, rgb(61 220 99 / 0.13), transparent),
+    radial-gradient(45% 26% at 78% 92%, rgb(61 220 99 / 0.12), transparent);
+  animation: mist 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes mist {
+  from { transform: translate3d(-5%, 2%, 0) scale(1.1); opacity: 0.5; }
+  to { transform: translate3d(6%, -3%, 0) scale(1.25); opacity: 1; }
+}
+
+/* GlowCard: --x y --y van de 0 a 1 según la posición del cursor */
+.glow-card {
+  position: relative;
+  background-image: radial-gradient(20rem circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%), rgb(61 220 99 / var(--glow, 0)), transparent);
+  transition: transform 0.35s ease-out, box-shadow 0.5s;
+}
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(18rem circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%), var(--color-doom-200), rgb(61 220 99 / 0.35) 45%, transparent 75%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.glow-card-image { transition: transform 0.6s var(--ease-out-soft); }
+.glow-card-shine { opacity: 0; transition: opacity 0.4s; }
+
+@media (hover: hover) {
+  .glow-card:hover {
+    --glow: 0.1;
+    box-shadow: 0 24px 60px -30px rgb(61 220 99 / 0.45);
+  }
+  .glow-card:hover::after { opacity: 1; }
+  .glow-card:hover .glow-card-shine {
+    opacity: 1;
+    background: radial-gradient(16rem circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%), rgb(200 255 212 / 0.16), transparent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glow-card-tilt:hover {
+    transform: perspective(1000px) rotateX(calc((0.5 - var(--y, 0.5)) * 9deg)) rotateY(calc((var(--x, 0.5) - 0.5) * 11deg));
+  }
+  /* El objeto se mueve más que el marco: parece flotar dentro */
+  .glow-card-tilt:hover .glow-card-image {
+    transform: scale(1.07) translate(calc((0.5 - var(--x, 0.5)) * 14px), calc((0.5 - var(--y, 0.5)) * 14px));
+  }
+}
+
+/* Miniaturas de los minijuegos */
+.vg-solve { animation: vg-solve 4s ease-in-out infinite; }
+.vg-light { animation: vg-light 4s ease-in-out infinite backwards; }
+.vg-clock { animation: vg-clock 4s linear infinite; }
+.vg-beat { animation: vg-beat 2s ease-in-out infinite; }
+.vg-advance { animation: vg-advance 1.6s linear infinite; }
+.vg-branch { animation: vg-branch 4.8s ease-in-out infinite backwards; }
+@keyframes vg-solve {
+  0%, 30% { opacity: 0; }
+  50%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes vg-light {
+  0%, 24%, 100% { opacity: 0; }
+  8%, 14% { opacity: 1; }
+}
+@keyframes vg-clock {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 100; }
+}
+@keyframes vg-beat {
+  50% { opacity: 0.45; }
+}
+@keyframes vg-advance {
+  to { stroke-dashoffset: -22; }
+}
+@keyframes vg-branch {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  30%, 45% { stroke-dashoffset: 0; opacity: 1; }
+  60%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 /* Menú móvil: diálogo nativo a pantalla completa */

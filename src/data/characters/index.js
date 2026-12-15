@@ -1,21 +1,22 @@
 import { topAttributes } from '../../utils/scoring.js'
-import ironMan from './iron-man.js'
-import capitanAmerica from './capitan-america.js'
-import thor from './thor.js'
-import hulk from './hulk.js'
-import blackWidow from './black-widow.js'
-import hawkeye from './hawkeye.js'
-import spiderMan from './spider-man.js'
-import doctorStrange from './doctor-strange.js'
-import scarletWitch from './scarlet-witch.js'
-import loki from './loki.js'
-import samWilson from './sam-wilson.js'
-import starLord from './star-lord.js'
-import rocket from './rocket.js'
-import vision from './vision.js'
-import blackPanther from './black-panther.js'
+import ironMan from './personaje-iron-man.js'
+import capitanAmerica from './personaje-capitan-america.js'
+import thor from './personaje-thor.js'
+import hulk from './personaje-hulk.js'
+import blackWidow from './personaje-black-widow.js'
+import hawkeye from './personaje-hawkeye.js'
+import spiderMan from './personaje-spider-man.js'
+import doctorStrange from './personaje-doctor-strange.js'
+import scarletWitch from './personaje-scarlet-witch.js'
+import loki from './personaje-loki.js'
+import samWilson from './personaje-sam-wilson.js'
+import starLord from './personaje-star-lord.js'
+import rocket from './personaje-rocket.js'
+import vision from './personaje-vision.js'
+import blackPanther from './personaje-black-panther.js'
 
 // Para añadir un personaje: crea su archivo, impórtalo y súmalo a la lista.
+// El prefijo «personaje-» evita los bloqueadores de anuncios: EasyPrivacy filtra «/hawkeye.js».
 // El orden de la lista desempata cuando dos personajes quedan a la misma distancia.
 // Para cambiar una imagen basta con sustituir su archivo en public/characters/.
 export const CHARACTERS = [
