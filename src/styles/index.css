@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Saira";
+  src: url("/fonts/saira.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("/fonts/orbitron.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-void: #050706;
+  --color-surface: #0c110e;
+  --color-raised: #141c17;
+  --color-line: #26352b;
+  --color-steel: #eaf1ec;
+  --color-muted: #9aaba0;
+  --color-doom-900: #0d2413;
+  --color-doom-700: #1c5e29;
+  --color-doom-600: #23762f;
+  --color-doom-400: #3ddc63;
+  --color-doom-200: #8dffa8;
+
+  --font-sans: "Saira", system-ui, sans-serif;
+  --font-tech: "Orbitron", "Saira", sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-storm: storm 9s linear infinite;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-nudge: nudge 2.2s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite alternate;
+
+  /* Un único destello suave por ciclo: nada de parpadeo rápido */
+  @keyframes storm {
+    0%, 60%, 72%, 100% { opacity: 0; }
+    63% { opacity: 0.5; }
+  }
+  @keyframes drift {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.1) translate3d(-1%, -1%, 0); }
+  }
+  @keyframes nudge {
+    50% { transform: translateY(8px); }
+  }
+  @keyframes float {
+    from { transform: translateY(-8px); }
+    to { transform: translateY(8px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-void);
+    scrollbar-color: var(--color-doom-700) var(--color-void);
+  }
+  body {
+    @apply bg-void font-sans text-steel antialiased;
+    overflow-x: clip;
+  }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-doom-600); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-doom-200);
+    outline-offset: 4px;
+  }
+}
+
+/* Titulares: Saira en su ancho máximo */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Acero con filo verde para el título principal */
+@utility text-metal {
+  background: linear-gradient(176deg, #ffffff 8%, #b9c7be 36%, #5f7266 52%, #d5e0d8 60%, #74907e 92%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgb(61 220 99 / 0.7)) drop-shadow(0 6px 26px rgb(0 0 0 / 0.8));
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Menú móvil: diálogo nativo a pantalla completa */
+dialog.menu {
+  opacity: 0;
+  transition: opacity 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+dialog.menu[open] { opacity: 1; }
+@starting-style {
+  dialog.menu[open] { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

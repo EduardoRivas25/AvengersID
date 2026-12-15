@@ -10,11 +10,11 @@ Aplicación web interactiva donde descubres qué personaje del universo cinemato
 
 ## Estado del proyecto
 
-🚧 **En planificación.** El repositorio contiene por ahora la plantilla base de React + Vite + Tailwind. El desarrollo avanza por fases:
+🚧 **En desarrollo.** La fase 1 está lista: diseño visual, navegación y landing page. Las secciones de test, minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
 
 | Fase | Contenido | Estado |
 |---|---|---|
-| 1 | Configuración, diseño visual, navegación, landing page y responsive | Pendiente |
+| 1 | Configuración, diseño visual, navegación, landing page y responsive | Lista |
 | 2 | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | Pendiente |
 | 3 | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | Pendiente |
 | | **Primera versión publicable (MVP)** | |
@@ -68,8 +68,8 @@ Tu perfil, con el personaje descubierto, el historial de resultados, los minijue
 - [React](https://react.dev) 19 + [Vite](https://vite.dev)
 - JavaScript
 - [Tailwind CSS](https://tailwindcss.com) v4
-- [Framer Motion](https://motion.dev) para las animaciones *(se añadirá en la fase 1)*
-- [Lucide React](https://lucide.dev) para los iconos *(fase 1)*
+- [Framer Motion](https://motion.dev) para las animaciones
+- [Lucide React](https://lucide.dev) para los iconos
 - [html-to-image](https://github.com/bubkoo/html-to-image) para exportar las tarjetas *(fase 3)*
 - LocalStorage para guardar el progreso, con una arquitectura preparada para integrar [Supabase](https://supabase.com) más adelante
 
@@ -77,12 +77,15 @@ Tu perfil, con el personaje descubierto, el historial de resultados, los minijue
 
 | Uso | Color |
 |---|---|
-| Fondo | `#080A0F` |
-| Superficies | `#141923` |
-| Rojo | `#E62429` |
-| Dorado | `#D9B66F` |
-| Texto | `#E9EDF5` |
-| Texto secundario | `#73839A` |
+| Fondo | `#050706` |
+| Superficies | `#0C110E` |
+| Verde de acción | `#23762F` |
+| Verde de acento | `#3DDC63` |
+| Brillo | `#8DFFA8` |
+| Texto | `#EAF1EC` |
+| Texto secundario | `#9AABA0` |
+
+Los colores, las fuentes y las animaciones se definen en `src/styles/index.css` con `@theme`.
 
 ---
 
@@ -134,6 +137,7 @@ src/
   utils/          # Puntuación, compatibilidad, códigos de resultado
 public/
   characters/     # Imágenes de personajes (sustituibles sin tocar código)
+  images/         # Fondos e ilustraciones de las secciones
   fonts/          # Fuentes autoalojadas
 ```
 
@@ -159,10 +163,10 @@ Cada pregunta de trivia debe tener cuatro opciones, una sola respuesta correcta,
 
 ## Licencia
 
-Copyright © 2026 **Orbitec**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
+Copyright © 2026 **EduardoRivas25**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
 
 - ✅ **Puedes** usar, estudiar, copiar, modificar y compartir el código con fines **educativos, de aprendizaje o personales**.
-- 📝 **Debes** dar reconocimiento: citar a Orbitec como autor, enlazar este proyecto y la licencia, e indicar si hiciste cambios.
+- 📝 **Debes** dar reconocimiento: citar a EduardoRivas25 como autor, enlazar este proyecto y la licencia, e indicar si hiciste cambios.
 - 🚫 **No puedes** usarlo con **fines comerciales o de lucro** sin permiso escrito del autor.
 
 Esta licencia **no es "open source"** en el sentido de la OSI, porque prohíbe el uso comercial. Se eligió CC BY-NC 4.0 porque es una licencia estándar, conocida y con traducción oficial al español que exige justo lo que busca el proyecto: reconocimiento y uso no comercial.

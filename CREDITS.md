@@ -48,17 +48,35 @@ Copia este bloque para cada recurso nuevo:
 
 ### Imágenes de personajes (`public/characters/`)
 
-_Aún no hay imágenes. Cada una se registrará aquí con la plantilla de arriba antes de añadirla._
+#### Reliquias de personajes
+- **Archivo(s):** `iron-man.webp`, `capitan-america.webp`, `thor.webp`, `doctor-strange.webp`, `hawkeye.webp`, `scarlet-witch.webp`
+- **Tipo:** imagen
+- **Autor:** EduardoRivas25 (render 3D generado por código con ayuda de Claude)
+- **Fuente:** propia
+- **Licencia:** la del proyecto (CC BY-NC 4.0)
+- **Cambios:** ninguno
+- **Fecha de alta:** 2026-12-15
+- **Nota:** objetos de diseño propio que evocan a cada personaje. No reproducen los accesorios ni los logotipos oficiales.
+
+### Ilustraciones de la web (`public/images/`)
+
+#### Fondos e ilustraciones
+- **Archivo(s):** `hero.webp`, `hero-mobile.webp`, `visor.webp`, `cubo.webp`, `archivo.webp`, `ciudad.webp`
+- **Tipo:** imagen
+- **Autor:** EduardoRivas25 (render 3D generado por código con ayuda de Claude)
+- **Fuente:** propia
+- **Licencia:** la del proyecto (CC BY-NC 4.0)
+- **Cambios:** ninguno
+- **Fecha de alta:** 2026-12-15
+- **Nota:** el encapuchado es un diseño propio inspirado en el tono de la saga. No usa fotogramas ni arte oficial.
 
 ### Iconos y gráficos
 
-#### favicon.svg e icons.svg
-- **Archivo(s):** `public/favicon.svg`, `public/icons.svg`
+#### favicon.svg
+- **Archivo(s):** `public/favicon.svg`
 - **Tipo:** icono
-- **Autor:** plantilla de Vite (por confirmar si se sustituyen por diseños propios)
-- **Licencia:** MIT (plantilla `create-vite`)
-- **Cambios:** ninguno
-- **Nota:** se recomienda sustituirlos por un icono propio antes de publicar.
+- **Autor:** EduardoRivas25 (dibujado por código con ayuda de Claude)
+- **Licencia:** la del proyecto (CC BY-NC 4.0)
 
 #### Lucide (iconos de la interfaz)
 - **Tipo:** librería de iconos (`lucide-react`)
@@ -69,13 +87,13 @@ _Aún no hay imágenes. Cada una se registrará aquí con la plantilla de arriba
 ### Fuentes tipográficas
 
 #### Orbitron
-- **Tipo:** fuente (`@fontsource-variable/orbitron`)
+- **Tipo:** fuente (`public/fonts/orbitron.woff2`, licencia en `OFL-Orbitron.txt`)
 - **Autor:** Matt McInerney y colaboradores
 - **URL:** https://fonts.google.com/specimen/Orbitron
 - **Licencia:** SIL Open Font License 1.1 (https://openfontlicense.org)
 
 #### Saira
-- **Tipo:** fuente (`@fontsource-variable/saira`)
+- **Tipo:** fuente (`public/fonts/saira.woff2`, licencia en `OFL-Saira.txt`)
 - **Autor:** Omnibus-Type
 - **URL:** https://fonts.google.com/specimen/Saira
 - **Licencia:** SIL Open Font License 1.1 (https://openfontlicense.org)
