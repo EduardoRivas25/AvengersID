@@ -14,6 +14,7 @@ import starLord from './personaje-star-lord.js'
 import rocket from './personaje-rocket.js'
 import vision from './personaje-vision.js'
 import blackPanther from './personaje-black-panther.js'
+import antMan from './personaje-ant-man.js'
 
 // Para añadir un personaje: crea su archivo, impórtalo y súmalo a la lista.
 // El prefijo «personaje-» evita los bloqueadores de anuncios: EasyPrivacy filtra «/hawkeye.js».
@@ -35,6 +36,7 @@ export const CHARACTERS = [
   rocket,
   vision,
   blackPanther,
+  antMan,
 ].map((character) => ({
   ...character,
   image: `/characters/${character.id}.webp`,
@@ -45,5 +47,6 @@ export const getCharacter = (id) => CHARACTERS.find((character) => character.id 
 
 // Avance del catálogo para la landing.
 export const FEATURED_CHARACTERS = [
-  'iron-man', 'capitan-america', 'thor', 'doctor-strange', 'hawkeye', 'scarlet-witch',
+  'iron-man', 'spider-man', 'capitan-america', 'hulk', 'black-widow',
+  'thor', 'ant-man', 'doctor-strange', 'hawkeye', 'scarlet-witch',
 ].map(getCharacter)

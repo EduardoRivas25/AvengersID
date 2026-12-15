@@ -32,7 +32,7 @@ Un test que combina preguntas de personalidad, decisiones narrativas y retos de 
 
 Un algoritmo de compatibilidad compara tu perfil con el de cada personaje y muestra tu resultado principal y dos alternativas. El porcentaje es determinista y está normalizado de 0 a 100: con las mismas respuestas siempre sale el mismo resultado.
 
-**Personajes disponibles (15):** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch, Loki, Sam Wilson, Star-Lord, Rocket, Vision y Black Panther. Más adelante se sumarán Thanos, Bucky Barnes y Ant-Man.
+**Personajes disponibles (16):** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch, Loki, Sam Wilson, Star-Lord, Rocket, Vision, Black Panther y Ant-Man. Más adelante se sumarán Thanos y Bucky Barnes.
 
 ### Minijuegos
 1. **Desafío de inteligencia:** acertijos, secuencias, patrones y lógica.
@@ -163,7 +163,7 @@ Principios:
 
 ## Imágenes y derechos
 
-Las imágenes promocionales, los fotogramas de las películas y los logotipos oficiales de Marvel **no son de libre uso** y no se incluyen en este repositorio. La aplicación usa recursos gráficos propios, autorizados o con licencia compatible, y cada imagen de personaje se puede sustituir cambiando un solo archivo en `public/characters/`.
+Las imágenes promocionales, los fotogramas de las películas y los logotipos oficiales de Marvel **no son de libre uso** y no se incluyen en este repositorio. La aplicación usa recursos gráficos propios, autorizados o con licencia compatible, y cada imagen de personaje se puede sustituir cambiando un solo archivo en `public/characters/`. El tráiler de la página de inicio se reproduce incrustado desde YouTube y tampoco se aloja aquí.
 
 Las frases de los personajes son textos originales inspirados en ellos, no citas de las películas.
 

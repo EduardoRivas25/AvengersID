@@ -25,7 +25,7 @@ export default function CharacterStrip() {
           <RevealHeading className="text-[clamp(2rem,4.6vw,3.75rem)]">Uno de ellos se parece a ti</RevealHeading>
           <Reveal delay={0.2}>
             <p className="mt-6 text-lg leading-relaxed text-steel/85">
-              Seis reliquias, seis formas de plantar cara. El resto del catálogo se revela con el test.
+              Diez reliquias, diez formas de plantar cara. El resto del catálogo se revela con el test.
             </p>
           </Reveal>
         </div>

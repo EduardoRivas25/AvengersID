@@ -49,14 +49,14 @@ Copia este bloque para cada recurso nuevo:
 ### Imágenes de personajes (`public/characters/`)
 
 #### Reliquias de personajes
-- **Archivo(s):** `iron-man.webp`, `capitan-america.webp`, `thor.webp`, `doctor-strange.webp`, `hawkeye.webp`, `scarlet-witch.webp`, `hulk.webp`, `black-widow.webp`, `spider-man.webp`, `loki.webp`, `sam-wilson.webp`, `star-lord.webp`, `rocket.webp`, `vision.webp`, `black-panther.webp`
+- **Archivo(s):** `iron-man.webp`, `capitan-america.webp`, `thor.webp`, `doctor-strange.webp`, `hawkeye.webp`, `scarlet-witch.webp`, `hulk.webp`, `black-widow.webp`, `spider-man.webp`, `loki.webp`, `sam-wilson.webp`, `star-lord.webp`, `rocket.webp`, `vision.webp`, `black-panther.webp`, `ant-man.webp`
 - **Tipo:** imagen
 - **Autor:** EduardoRivas25 (render 3D generado por código con ayuda de Claude)
 - **Fuente:** propia
 - **Licencia:** la del proyecto (CC BY-NC 4.0)
 - **Cambios:** ninguno
 - **Fecha de alta:** 2026-12-15
-- **Nota:** objetos de diseño propio que evocan a cada personaje. No reproducen los accesorios ni los logotipos oficiales.
+- **Nota:** figuras de diseño propio que evocan a cada personaje. No reproducen los accesorios ni los logotipos oficiales. El puño de Hulk y las pistolas de Black Widow son modelos genéricos, sin copiar ningún arte ni arma concretos.
 
 ### Ilustraciones de la web (`public/images/`)
 
@@ -69,6 +69,16 @@ Copia este bloque para cada recurso nuevo:
 - **Cambios:** ninguno
 - **Fecha de alta:** 2026-12-15
 - **Nota:** el encapuchado es un diseño propio inspirado en el tono de la saga. No usa fotogramas ni arte oficial.
+
+### Contenido incrustado
+
+#### Tráiler oficial de Avengers: Doomsday
+- **Archivo(s):** ninguno, se reproduce desde YouTube (`src/data/trailer.js`)
+- **Tipo:** video incrustado
+- **Autor:** Marvel Studios, canal Marvel Latinoamérica Oficial
+- **URL:** https://www.youtube.com/watch?v=ygcH16d4v2w
+- **Licencia:** todos los derechos reservados por sus titulares. No se descarga ni se redistribuye.
+- **Fecha de alta:** 2026-12-15
 
 ### Iconos y gráficos
 

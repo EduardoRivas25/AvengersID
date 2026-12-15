@@ -29,8 +29,8 @@ function randomAnswers(random) {
 }
 
 test('el catálogo está completo', () => {
-  assert.equal(CHARACTERS.length, 15)
-  assert.equal(new Set(CHARACTERS.map(({ id }) => id)).size, 15)
+  assert.equal(CHARACTERS.length, 16)
+  assert.equal(new Set(CHARACTERS.map(({ id }) => id)).size, 16)
   for (const character of CHARACTERS) {
     for (const field of ['name', 'line', 'description', 'personality', 'quote', 'color']) {
       assert.ok(character[field], `${character.id} sin ${field}`)
