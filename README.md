@@ -1,196 +1,350 @@
-# AVENGERS: WHO ARE YOU?
+<div align="center">
 
-**Descubre tu identidad en el universo Marvel.**
+<a href="https://doomid-eight.vercel.app"><img src="docs/readme/cabecera.svg" width="100%" alt="Avengers: Who Are You? Descubre tu identidad en el universo Marvel. Proyecto fan-made no oficial de EduardoRivas25."></a>
 
-Aplicación web interactiva donde descubres qué personaje del universo cinematográfico de Marvel se parece más a ti. Combina un test de personalidad, minijuegos y trivia, y al final genera una tarjeta de coleccionista con tu personaje, tu porcentaje de compatibilidad y tus atributos destacados. La tarjeta se puede descargar en PNG y compartir en redes sociales.
+<br>
 
-> **Aviso:** este es un proyecto **fan-made, independiente y no oficial**. No tiene afiliación con Marvel Studios, Marvel Entertainment ni The Walt Disney Company, ni cuenta con su respaldo. Todos los personajes, nombres y marcas pertenecen a sus respectivos propietarios. El proyecto no tiene fines comerciales. Consulta el [aviso legal completo](NOTICE.md).
+<a href="https://doomid-eight.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6%20Abrir-la%20app-23762F?style=for-the-badge&labelColor=0C110E" alt="Abrir la app"></a>
+<a href="#fases"><img src="https://img.shields.io/badge/MVP-listo-23762F?style=for-the-badge&labelColor=0C110E" alt="MVP listo"></a>
+<a href="#fases"><img src="https://img.shields.io/badge/Fases-3%20de%207-1C5E29?style=for-the-badge&labelColor=0C110E" alt="Fases completadas: 3 de 7"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-CC%20BY--NC%204.0-1C5E29?style=for-the-badge&labelColor=0C110E" alt="Licencia CC BY-NC 4.0"></a>
+<a href="NOTICE.md"><img src="https://img.shields.io/badge/Fan--made-no%20oficial-0D2413?style=for-the-badge&labelColor=0C110E" alt="Proyecto fan-made no oficial"></a>
 
----
+<a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-0D2413?style=for-the-badge&labelColor=0C110E&logo=react&logoColor=8DFFA8" alt="React 19"></a>
+<a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-8-0D2413?style=for-the-badge&labelColor=0C110E&logo=vite&logoColor=8DFFA8" alt="Vite 8"></a>
+<a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind%20CSS-4-0D2413?style=for-the-badge&labelColor=0C110E&logo=tailwindcss&logoColor=8DFFA8" alt="Tailwind CSS 4"></a>
+<a href="https://motion.dev"><img src="https://img.shields.io/badge/Motion-15-0D2413?style=for-the-badge&labelColor=0C110E&logo=framer&logoColor=8DFFA8" alt="Framer Motion 15"></a>
 
-## Estado del proyecto
+**[Qué hace](#resumen)** · **[Personajes](#personajes)** · **[Cómo decide](#algoritmo)** · **[Tu tarjeta](#tarjeta)** · **[Fases](#fases)** · **[Instalación](#instalacion)** · **[Arquitectura](#arquitectura)** · **[Licencia](#licencia)**
 
-🚧 **En desarrollo.** Las fases 1, 2 y 3 están listas: la landing page, el test de personalidad completo, el historial de resultados, la tarjeta descargable y la página pública de cada resultado. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente». El desarrollo avanza por fases:
+</div>
+
+Responde 18 situaciones, decisiones y retos, y descubre qué personaje del universo cinematográfico de Marvel se parece más a ti. Al final te llevas una **tarjeta de coleccionista** con tu personaje, tu porcentaje de compatibilidad y tus rasgos más fuertes, lista para descargar en PNG y compartir.
+
+> [!IMPORTANT]
+> Este es un proyecto **fan-made, independiente, no oficial y sin ánimo de lucro**. No está afiliado, patrocinado ni respaldado por Marvel Studios, Marvel Entertainment ni The Walt Disney Company. Todos los personajes, nombres y marcas pertenecen a sus respectivos propietarios. Consulta el [aviso legal completo](NOTICE.md).
+
+<h2><a id="resumen"></a><img src="docs/readme/titulo-resumen.svg" width="100%" alt="Qué hace"></h2>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/pantalla-pregunta.webp" alt="Primera pregunta del test con cuatro respuestas"></td>
+    <td width="50%"><img src="docs/readme/pantalla-resultado.webp" alt="Resultado de muestra: Iron Man con un 93 % de compatibilidad"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>🧠 Respondes</b><br>12 situaciones, 3 decisiones narrativas y 3 retos de habilidad. No ves qué mide cada respuesta, y si cierras la página sigues donde lo dejaste.</td>
+    <td valign="top"><b>🎭 Descubres quién eres</b><br>Tu personaje, tu porcentaje, tus tres rasgos más fuertes y los otros dos héroes a los que más te pareces.</td>
+  </tr>
+</table>
+
+| También incluye | |
+|---|---|
+| 🗂️ **Historial** | Tus resultados se guardan en el navegador. No hace falta registrarse |
+| 🔗 **Página pública** | Cada resultado tiene un enlace que se puede abrir desde cualquier dispositivo |
+| 📱 **Responsive** | Diseño propio para móvil, con su propia ilustración de portada |
+| ♿ **Accesible** | Respeta la opción «reducir movimiento» del sistema |
+
+<div align="center">
+  <img src="docs/readme/movil-inicio.webp" width="260" alt="Página de inicio en el móvil">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/readme/movil-pregunta.webp" width="260" alt="Pregunta del test en el móvil">
+</div>
+
+<h2><a id="personajes"></a><img src="docs/readme/titulo-personajes.svg" width="100%" alt="Personajes"></h2>
+
+Hay 16 personajes, y cada uno tiene su reliquia: un render 3D de diseño propio que lo evoca sin copiar accesorios ni logotipos oficiales. Más adelante se sumarán Thanos y Bucky Barnes.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="public/characters/iron-man.webp" width="180" alt="Reliquia de Iron Man, render 3D propio"><br><b>Iron Man</b></td>
+    <td align="center" width="25%"><img src="public/characters/capitan-america.webp" width="180" alt="Reliquia de Capitán América, render 3D propio"><br><b>Capitán América</b></td>
+    <td align="center" width="25%"><img src="public/characters/thor.webp" width="180" alt="Reliquia de Thor, render 3D propio"><br><b>Thor</b></td>
+    <td align="center" width="25%"><img src="public/characters/hulk.webp" width="180" alt="Reliquia de Hulk, render 3D propio"><br><b>Hulk</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="public/characters/black-widow.webp" width="180" alt="Reliquia de Black Widow, render 3D propio"><br><b>Black Widow</b></td>
+    <td align="center" width="25%"><img src="public/characters/hawkeye.webp" width="180" alt="Reliquia de Hawkeye, render 3D propio"><br><b>Hawkeye</b></td>
+    <td align="center" width="25%"><img src="public/characters/spider-man.webp" width="180" alt="Reliquia de Spider-Man, render 3D propio"><br><b>Spider-Man</b></td>
+    <td align="center" width="25%"><img src="public/characters/doctor-strange.webp" width="180" alt="Reliquia de Doctor Strange, render 3D propio"><br><b>Doctor Strange</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="public/characters/scarlet-witch.webp" width="180" alt="Reliquia de Scarlet Witch, render 3D propio"><br><b>Scarlet Witch</b></td>
+    <td align="center" width="25%"><img src="public/characters/loki.webp" width="180" alt="Reliquia de Loki, render 3D propio"><br><b>Loki</b></td>
+    <td align="center" width="25%"><img src="public/characters/sam-wilson.webp" width="180" alt="Reliquia de Sam Wilson, render 3D propio"><br><b>Sam Wilson</b></td>
+    <td align="center" width="25%"><img src="public/characters/star-lord.webp" width="180" alt="Reliquia de Star-Lord, render 3D propio"><br><b>Star-Lord</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="public/characters/rocket.webp" width="180" alt="Reliquia de Rocket, render 3D propio"><br><b>Rocket</b></td>
+    <td align="center" width="25%"><img src="public/characters/vision.webp" width="180" alt="Reliquia de Vision, render 3D propio"><br><b>Vision</b></td>
+    <td align="center" width="25%"><img src="public/characters/black-panther.webp" width="180" alt="Reliquia de Black Panther, render 3D propio"><br><b>Black Panther</b></td>
+    <td align="center" width="25%"><img src="public/characters/ant-man.webp" width="180" alt="Reliquia de Ant-Man, render 3D propio"><br><b>Ant-Man</b></td>
+  </tr>
+</table>
+
+<h2><a id="algoritmo"></a><img src="docs/readme/titulo-algoritmo.svg" width="100%" alt="Cómo decide"></h2>
+
+Tus respuestas construyen un perfil de **ocho atributos**, que se compara con el de cada personaje. No hay azar: con las mismas respuestas siempre sale el mismo resultado.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#050706','primaryColor':'#0d2413','primaryTextColor':'#eaf1ec','primaryBorderColor':'#3ddc63','lineColor':'#3ddc63','secondaryColor':'#141c17','tertiaryColor':'#0c110e','clusterBkg':'#0c110e','clusterBorder':'#23762f','titleColor':'#8dffa8','edgeLabelBackground':'#0c110e'}}}%%
+flowchart LR
+  A["📝 18 respuestas"] --> B["⚖️ Puntuación<br/>situaciones 60 %<br/>decisiones 20 %<br/>retos 20 %"]
+  B --> C["🧬 Perfil de<br/>8 atributos"]
+  C --> D["📐 Distancia a los<br/>16 personajes"]
+  D --> E["🎭 Tu personaje<br/>y 2 alternativas"]
+  E --> F["🃏 Tarjeta<br/>y enlace"]
+  classDef fin fill:#23762f,stroke:#8dffa8,color:#ffffff
+  class E,F fin
+```
+
+Los tres rasgos que definen a cada personaje pesan 1,5 veces más en la comparación. El porcentaje va de 0 a 100: cuanto más cerca están los dos perfiles, más alto es.
+
+<img src="docs/readme/perfil-radar.svg" width="100%" alt="Gráfico de radar con un perfil de muestra y el de Iron Man. Compatibilidad: Iron Man 93 %, Doctor Strange 89 % y Rocket 87 %">
+
+<sub>Ejemplo calculado con el algoritmo real. Es un juego: no tiene valor científico ni psicológico.</sub>
+
+<h2><a id="tarjeta"></a><img src="docs/readme/titulo-tarjeta.svg" width="100%" alt="Tu tarjeta"></h2>
+
+La tarjeta lleva tu personaje, tu alias, tu porcentaje, un título, tus tres rasgos, una frase original y un identificador. Se exporta en tres formatos:
+
+<table>
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/readme/muestra-historia.webp" width="200" alt="Tarjeta en formato historia"></td>
+    <td align="center" valign="bottom"><img src="docs/readme/muestra-vertical.webp" width="240" alt="Tarjeta en formato vertical"></td>
+    <td align="center" valign="bottom"><img src="docs/readme/muestra-cuadrada.webp" width="280" alt="Tarjeta en formato cuadrado"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Historia</b><br>1080 × 1920</td>
+    <td align="center"><b>Vertical</b><br>1080 × 1350</td>
+    <td align="center"><b>Cuadrada</b><br>1080 × 1080</td>
+  </tr>
+</table>
+
+Puedes compartirla con el menú nativo del móvil o copiar el enlace a tu resultado.
+
+> [!NOTE]
+> El enlace (`/r/<código>`) lleva dentro el personaje, el porcentaje, los tres rasgos, la fecha y el alias, así que funciona sin servidor ni base de datos. Cualquiera que tenga el enlace puede ver esos datos.
+
+La tarjeta se dibuja a tamaño real fuera de la pantalla y de ahí sale el PNG. La vista previa es ese mismo archivo. Para cambiar el diseño, edita [`CharacterCard.jsx`](src/components/cards/CharacterCard.jsx).
+
+<h2><a id="fases"></a><img src="docs/readme/titulo-fases.svg" width="100%" alt="Fases"></h2>
+
+El desarrollo avanza por fases. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente».
 
 | Fase | Contenido | Estado |
-|---|---|---|
-| 1 | Configuración, diseño visual, navegación, landing page y responsive | Lista |
-| 2 | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | Lista |
-| 3 | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | Lista |
-| | **Primera versión publicable (MVP)** | |
-| 4 | Cinco minijuegos e integración con el perfil | Pendiente |
-| 5 | Trivia por personaje y por película | Pendiente |
-| 6 | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | Pendiente |
-| 7 | Crecimiento: Supabase, enlaces cortos, ranking y nuevas categorías | Futuro |
+|:---:|---|:---:|
+| **1** | Configuración, diseño visual, navegación, landing page y responsive | 🟢 Lista |
+| **2** | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | 🟢 Lista |
+| **3** | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | 🟢 Lista |
+| | 🏁 **Primera versión publicable (MVP)** | |
+| **4** | Cinco minijuegos e integración con el perfil | ⚪ Pendiente |
+| **5** | Trivia por personaje y por película | ⚪ Pendiente |
+| **6** | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | ⚪ Pendiente |
+| **7** | Crecimiento: Supabase, enlaces cortos, ranking y nuevas categorías | 🔭 Futuro |
 
----
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#050706','primaryColor':'#0d2413','primaryTextColor':'#eaf1ec','primaryBorderColor':'#3ddc63','lineColor':'#3ddc63','secondaryColor':'#141c17','tertiaryColor':'#0c110e','clusterBkg':'#0c110e','clusterBorder':'#23762f','titleColor':'#8dffa8','edgeLabelBackground':'#0c110e'}}}%%
+flowchart LR
+  F1["✔ 1<br/>Diseño y landing"] --> F2["✔ 2<br/>Test y personajes"] --> F3["✔ 3<br/>Tarjeta y enlace"] --> M(("MVP"))
+  M -.-> F4["4<br/>Minijuegos"] -.-> F5["5<br/>Trivia"] -.-> F6["6<br/>Expedientes"] -.-> F7["7<br/>Crecimiento"]
+  classDef lista fill:#23762f,stroke:#8dffa8,color:#ffffff
+  classDef meta fill:#3ddc63,stroke:#8dffa8,color:#050706
+  classDef pendiente fill:#0c110e,stroke:#4d6354,color:#9aaba0,stroke-dasharray:5 4
+  class F1,F2,F3 lista
+  class M meta
+  class F4,F5,F6,F7 pendiente
+```
 
-## Funciones planeadas
+<details>
+<summary><b>🎮 Los cinco minijuegos de la fase 4</b></summary>
+<br>
 
-### Descubre tu personaje
-Un test que combina preguntas de personalidad, decisiones narrativas y retos de habilidad, todo ambientado en situaciones ficticias del universo Marvel. Mide ocho atributos: inteligencia, liderazgo, estrategia, valentía, empatía, creatividad, lealtad y adaptabilidad. El usuario no ve qué atributo mide cada respuesta.
+| Minijuego | En qué consiste |
+|---|---|
+| **Desafío de inteligencia** | Acertijos, secuencias, patrones y lógica |
+| **Memoria de S.H.I.E.L.D.** | Reproduce secuencias cada vez más largas |
+| **Reacción bajo presión** | Decisiones rápidas contra reloj |
+| **Estrategia Avengers** | Escenarios tácticos con recursos limitados |
+| **Decisiones del multiverso** | Historias interactivas con consecuencias |
 
-Un algoritmo de compatibilidad compara tu perfil con el de cada personaje y muestra tu resultado principal y dos alternativas. El porcentaje es determinista y está normalizado de 0 a 100: con las mismas respuestas siempre sale el mismo resultado.
+Sus resultados se sumarán a tu perfil de personalidad.
 
-**Personajes disponibles (16):** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch, Loki, Sam Wilson, Star-Lord, Rocket, Vision, Black Panther y Ant-Man. Más adelante se sumarán Thanos y Bucky Barnes.
+</details>
 
-### Minijuegos
-1. **Desafío de inteligencia:** acertijos, secuencias, patrones y lógica.
-2. **Memoria de S.H.I.E.L.D.:** reproduce secuencias cada vez más largas.
-3. **Reacción bajo presión:** decisiones rápidas contra reloj.
-4. **Estrategia Avengers:** escenarios tácticos con recursos limitados.
-5. **Decisiones del multiverso:** historias interactivas con consecuencias.
+<details>
+<summary><b>❓ La trivia de la fase 5</b></summary>
+<br>
 
-Los resultados de los minijuegos se suman a tu perfil de personalidad.
-
-### Trivia Marvel
 - **Por personaje:** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch y Loki.
 - **Por película:** The Avengers (2012), Avengers: Era de Ultrón, Avengers: Infinity War y Avengers: Endgame, con aviso de spoilers.
 - **Tres dificultades:** RECLUTA (5 preguntas), VENGADOR (10) y LEYENDA (15).
-- Cada pregunta indica su fuente y pasa una revisión antes de publicarse.
+- Cada pregunta indicará su fuente y pasará una revisión antes de publicarse.
 
-### Tarjeta personalizada
-Una tarjeta de coleccionista con tu personaje, tu alias, tu porcentaje de compatibilidad, un título personalizado, tus tres atributos destacados, una frase y un identificador del resultado. Se exporta en PNG en tres formatos:
+</details>
 
-- 1080 × 1920 (historias de Instagram)
-- 1080 × 1350 (publicación vertical)
-- 1080 × 1080 (publicación cuadrada)
+<details>
+<summary><b>🗄️ Los expedientes de S.H.I.E.L.D. de la fase 6</b></summary>
+<br>
 
-Puedes compartirla con el menú nativo del móvil o copiar un enlace público a tu resultado. El enlace (`/r/<código>`) lleva dentro el personaje, el porcentaje, los tres atributos, la fecha y el alias, así que funciona sin servidor ni base de datos. Cualquiera que tenga el enlace puede ver esos datos.
+Tu perfil completo: el personaje descubierto, el historial de resultados, los minijuegos completados, las puntuaciones de trivia, las insignias y tus estadísticas. Se guardará en el navegador, sin registro.
 
-La tarjeta se dibuja a tamaño real fuera de la pantalla y de ahí sale el PNG. La vista previa es ese mismo archivo. Para cambiar el diseño, edita `src/components/cards/CharacterCard.jsx`.
+</details>
 
-### Expedientes de S.H.I.E.L.D.
-Tu perfil, con el personaje descubierto, el historial de resultados, los minijuegos completados, las puntuaciones de trivia, las insignias y tus estadísticas. Se guarda en el navegador y no necesitas registrarte para jugar.
+<h2><a id="instalacion"></a><img src="docs/readme/titulo-instalacion.svg" width="100%" alt="Instalación"></h2>
 
----
-
-## Tecnologías
-
-- [React](https://react.dev) 19 + [Vite](https://vite.dev)
-- JavaScript
-- [Tailwind CSS](https://tailwindcss.com) v4
-- [Framer Motion](https://motion.dev) para las animaciones
-- [Lucide React](https://lucide.dev) para los iconos
-- [html-to-image](https://github.com/bubkoo/html-to-image) para exportar las tarjetas
-- LocalStorage para guardar el progreso, con una arquitectura preparada para integrar [Supabase](https://supabase.com) más adelante
-- [Vercel Analytics](https://vercel.com/docs/analytics) para medir las visitas. Al desplegar hay que activarlo en el panel de Vercel, en la sección **Analytics** del proyecto
-
-### Paleta
-
-| Uso | Color |
-|---|---|
-| Fondo | `#050706` |
-| Superficies | `#0C110E` |
-| Verde de acción | `#23762F` |
-| Verde de acento | `#3DDC63` |
-| Brillo | `#8DFFA8` |
-| Texto | `#EAF1EC` |
-| Texto secundario | `#9AABA0` |
-
-Los colores, las fuentes y las animaciones se definen en `src/styles/index.css` con `@theme`.
-
----
-
-## Requisitos
-
-- [Node.js](https://nodejs.org) 20.19 o superior (o 22.12+)
-- [pnpm](https://pnpm.io)
-
-## Instalación y uso
+Necesitas [Node.js](https://nodejs.org) 20.19 o superior (o 22.12+) y [pnpm](https://pnpm.io).
 
 ```bash
-# Instalar dependencias
+git clone https://github.com/EduardoRivas25/DoomID.git
+cd DoomID
 pnpm install
-
-# Servidor de desarrollo (http://localhost:5173)
 pnpm dev
-
-# Compilar para producción (en dist/)
-pnpm build
-
-# Previsualizar la compilación
-pnpm preview
-
-# Revisar el código con ESLint
-pnpm lint
-
-# Probar la puntuación, la compatibilidad, el almacenamiento y los códigos de resultado
-pnpm test
 ```
 
----
+La app queda en `http://localhost:5173`.
 
-## Despliegue
+| Comando | Qué hace |
+|---|---|
+| `pnpm dev` | Arranca el servidor de desarrollo |
+| `pnpm build` | Compila para producción en `dist/` |
+| `pnpm preview` | Previsualiza la compilación |
+| `pnpm lint` | Revisa el código con ESLint |
+| `pnpm test` | Prueba la puntuación, la compatibilidad, el almacenamiento y los códigos de resultado |
 
-Las rutas como `/r/<código>` se resuelven en el navegador, así que el servidor debe devolver `index.html` para cualquier dirección que no sea un archivo. En Vercel ya lo hace `vercel.json`. En otro alojamiento hay que configurar la regla equivalente.
+**Despliegue.** Las rutas como `/r/<código>` se resuelven en el navegador, así que el servidor debe devolver `index.html` para cualquier dirección que no sea un archivo. En Vercel ya lo hace [`vercel.json`](vercel.json). En otro alojamiento hay que configurar la regla equivalente.
 
----
+<h2><a id="arquitectura"></a><img src="docs/readme/titulo-arquitectura.svg" width="100%" alt="Arquitectura"></h2>
 
-## Estructura del proyecto
-
-Esta es la estructura prevista. Se irá creando a medida que avancen las fases.
-
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#050706','primaryColor':'#0d2413','primaryTextColor':'#eaf1ec','primaryBorderColor':'#3ddc63','lineColor':'#3ddc63','secondaryColor':'#141c17','tertiaryColor':'#0c110e','clusterBkg':'#0c110e','clusterBorder':'#23762f','titleColor':'#8dffa8','edgeLabelBackground':'#0c110e'}}}%%
+flowchart TB
+  subgraph UI["🖥️ Interfaz"]
+    P["pages/"] --> C["components/"]
+  end
+  H["hooks/<br/>estado del test y de la tarjeta"]
+  subgraph L["🧠 Lógica"]
+    U["utils/<br/>puntuación, compatibilidad, códigos"]
+    D["data/<br/>personajes, preguntas"]
+  end
+  subgraph S["🔌 Servicios"]
+    ST["storage/"]
+    EX["export/"]
+    SH["share/"]
+  end
+  C --> H
+  H --> U --> D
+  H --> S
+  ST --> LS[("LocalStorage")]
+  ST -.->|"fase 7"| SB[("Supabase")]
+  EX --> PNG["🃏 PNG"]
+  SH --> URL["🔗 /r/código"]
+  classDef salida fill:#23762f,stroke:#8dffa8,color:#ffffff
+  classDef futuro fill:#0c110e,stroke:#4d6354,color:#9aaba0,stroke-dasharray:5 4
+  class LS,PNG,URL salida
+  class SB futuro
 ```
+
+- **La lógica no depende de lo visual.** La puntuación y la compatibilidad viven separadas de los componentes.
+- **Los datos van aparte.** Añadir un personaje o una categoría de trivia no requiere cambiar componentes.
+- **Un solo acceso al almacenamiento.** Ningún componente usa LocalStorage directamente, lo que permitirá cambiarlo por Supabase.
+
+<details>
+<summary><b>📁 Estructura de carpetas</b></summary>
+
+```text
 src/
   components/
     layout/       # Barra de navegación, navegación móvil, pie con aviso legal
     home/         # Hero, partículas, secciones de la landing
-    personality/  # Test: preguntas, decisiones, progreso, revelación
-    minigames/    # Los cinco minijuegos y su estructura común
-    trivia/       # Categorías, dificultades, preguntas, resumen
-    cards/        # CharacterCard, exportación y acciones para compartir
-    profile/      # Expedientes de S.H.I.E.L.D.
+    personality/  # Test: preguntas, retos y revelación
+    minigames/    # Viñetas de los minijuegos (la lógica llega en la fase 4)
+    cards/        # La tarjeta y su panel de exportación
     ui/           # Botones, paneles, insignias, barras, avisos
   pages/          # Una página por sección y la página pública de resultados
-  data/           # Personajes, preguntas, trivia y logros (archivos de datos)
-  hooks/          # Estado de test, minijuegos, trivia, perfil, temporizador
+  data/           # Personajes, preguntas, formatos y textos legales
+  hooks/          # Estado del test, imagen de la tarjeta, avisos
   services/       # Almacenamiento, exportación de imágenes, compartir
+  styles/         # Colores, fuentes y animaciones
   utils/          # Puntuación, compatibilidad, códigos de resultado
 public/
   characters/     # Imágenes de personajes (sustituibles sin tocar código)
   images/         # Fondos e ilustraciones de las secciones
   fonts/          # Fuentes autoalojadas
+docs/
+  readme/         # Cabecera, títulos, gráfico y capturas de este README
 ```
 
-Principios:
+Más adelante se añadirán `components/trivia/` y `components/profile/`.
 
-- La lógica de puntuación y de compatibilidad vive separada de los componentes visuales.
-- Los datos (personajes, preguntas, trivia) están en archivos independientes. Añadir un personaje o una categoría de trivia no requiere cambiar componentes.
-- Ningún componente accede directamente a LocalStorage: todo pasa por el servicio de almacenamiento, lo que permite cambiarlo por Supabase.
+</details>
 
----
+<h2><a id="tecnologias"></a><img src="docs/readme/titulo-tecnologias.svg" width="100%" alt="Tecnologías"></h2>
 
-## Imágenes y derechos
+| Herramienta | Para qué |
+|---|---|
+| [React](https://react.dev) 19 + [Vite](https://vite.dev) | Interfaz y compilación, en JavaScript |
+| [React Router](https://reactrouter.com) | Navegación entre secciones |
+| [Tailwind CSS](https://tailwindcss.com) v4 | Estilos |
+| [Framer Motion](https://motion.dev) | Animaciones |
+| [Lucide React](https://lucide.dev) | Iconos |
+| [html-to-image](https://github.com/bubkoo/html-to-image) | Exportar las tarjetas |
+| LocalStorage | Guardar el progreso, con una arquitectura preparada para [Supabase](https://supabase.com) |
+| [Vercel Analytics](https://vercel.com/docs/analytics) | Medir las visitas. Se activa en el panel de Vercel, en la sección **Analytics** del proyecto |
 
-Las imágenes promocionales, los fotogramas de las películas y los logotipos oficiales de Marvel **no son de libre uso** y no se incluyen en este repositorio. La aplicación usa recursos gráficos propios, autorizados o con licencia compatible, y cada imagen de personaje se puede sustituir cambiando un solo archivo en `public/characters/`. El tráiler de la página de inicio se reproduce incrustado desde YouTube y tampoco se aloja aquí.
+### 🎨 Paleta
 
-Las frases de los personajes son textos originales inspirados en ellos, no citas de las películas.
+| Fondo | Superficies | Acción | Acento | Brillo | Texto | Secundario |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="https://img.shields.io/badge/-%20-050706?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-0C110E?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-23762F?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-3DDC63?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-8DFFA8?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-EAF1EC?style=for-the-badge" width="60" height="28" alt=""> | <img src="https://img.shields.io/badge/-%20-9AABA0?style=for-the-badge" width="60" height="28" alt=""> |
+| `#050706` | `#0C110E` | `#23762F` | `#3DDC63` | `#8DFFA8` | `#EAF1EC` | `#9AABA0` |
+
+Los colores, las fuentes y las animaciones se definen en [`src/styles/index.css`](src/styles/index.css) con `@theme`.
+
+<h2><a id="derechos"></a><img src="docs/readme/titulo-derechos.svg" width="100%" alt="Imágenes y derechos"></h2>
+
+<table>
+  <tr>
+    <td width="33%"><img src="public/images/ciudad.webp" alt="Ciudad en penumbra verde, render propio"></td>
+    <td width="33%"><img src="public/images/cubo.webp" alt="Cubo de energía verde, render propio"></td>
+    <td width="33%"><img src="public/images/archivo.webp" alt="Archivo de expedientes, render propio"></td>
+  </tr>
+</table>
+
+Las imágenes promocionales, los fotogramas de las películas y los logotipos oficiales de Marvel **no son de libre uso** y no se incluyen en este repositorio.
+
+- 🖼️ **Ilustraciones propias.** Las imágenes de la app y de este README son renders 3D, gráficos y capturas del propio proyecto, obra de EduardoRivas25. Los renders se generaron por código con ayuda de Claude. Cada imagen de personaje se puede sustituir cambiando un solo archivo en `public/characters/`.
+- 🎬 **Tráiler incrustado.** El tráiler oficial de la página de inicio se reproduce desde YouTube, en el canal Marvel Latinoamérica Oficial. No se descarga, no se aloja aquí y pertenece a sus titulares.
+- 💬 **Frases originales.** Las frases de los personajes son textos inspirados en ellos, no citas de las películas.
 
 Cada imagen, icono, fuente o recurso de terceros debe registrarse en [CREDITS.md](CREDITS.md) con su autor, fuente, URL y licencia antes de añadirse. Solo se admiten recursos propios, de dominio público (CC0) o con licencia compatible (CC BY, OFL, MIT...). Nunca imágenes oficiales.
 
-## Contribuir con trivia
+### ✍️ Contribuir con trivia
 
 Cada pregunta de trivia debe tener cuatro opciones, una sola respuesta correcta, una explicación breve y una fuente verificable (película y escena). Las preguntas ambiguas o dudosas se descartan.
 
-## Licencia
+<h2><a id="licencia"></a><img src="docs/readme/titulo-licencia.svg" width="100%" alt="Licencia"></h2>
 
 Copyright © 2026 **EduardoRivas25**. El código fuente y el contenido original se publican bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE).
 
-- ✅ **Puedes** usar, estudiar, copiar, modificar y compartir el código con fines **educativos, de aprendizaje o personales**.
-- 📝 **Debes** dar reconocimiento: citar a EduardoRivas25 como autor, enlazar este proyecto y la licencia, e indicar si hiciste cambios.
-- 🚫 **No puedes** usarlo con **fines comerciales o de lucro** sin permiso escrito del autor.
+| ✅ Puedes | 📝 Debes | 🚫 No puedes |
+|---|---|---|
+| Usar, estudiar, copiar, modificar y compartir el código con fines **educativos, de aprendizaje, de investigación o personales** | Citar a **EduardoRivas25** como autor, enlazar este proyecto y la licencia, e indicar si hiciste cambios | Usarlo con **fines comerciales o de lucro** sin permiso previo y por escrito del autor |
 
-Esta licencia **no es "open source"** en el sentido de la OSI, porque prohíbe el uso comercial. Se eligió CC BY-NC 4.0 porque es una licencia estándar, conocida y con traducción oficial al español que exige justo lo que busca el proyecto: reconocimiento y uso no comercial.
+Esta licencia **no es «open source»** en el sentido de la OSI, porque prohíbe el uso comercial. Se eligió porque es estándar, conocida, tiene traducción oficial al español y exige justo lo que busca el proyecto: reconocimiento y uso no comercial.
 
 La licencia **no cubre** los personajes, nombres y marcas de Marvel/Disney (ver [NOTICE.md](NOTICE.md)), ni las dependencias y recursos de terceros, que mantienen sus propias licencias (ver [CREDITS.md](CREDITS.md)).
 
-### Documentos legales
-
-| Archivo | Contenido |
+| Documento | Contenido |
 |---|---|
-| [LICENSE](LICENSE) | Licencia del código y del contenido original (CC BY-NC 4.0) |
-| [NOTICE.md](NOTICE.md) | Aviso legal fan-made y textos listos para el pie de página y la tarjeta |
-| [CREDITS.md](CREDITS.md) | Registro de créditos y licencias de imágenes, fuentes, iconos y librerías |
+| ⚖️ [LICENSE](LICENSE) | Licencia del código y del contenido original (CC BY-NC 4.0) |
+| 📢 [NOTICE.md](NOTICE.md) | Aviso legal fan-made y textos listos para el pie de página y la tarjeta |
+| 🏷️ [CREDITS.md](CREDITS.md) | Registro de créditos y licencias de imágenes, fuentes, iconos y librerías |
 
 > Esta información no constituye asesoría legal.
+
+<div align="center">
+<br>
+<img src="public/favicon.svg" width="44" alt="">
+<br>
+<sub>Proyecto fan-made no oficial y sin ánimo de lucro. No afiliado con Marvel Studios ni Disney.<br>Personajes y marcas © sus respectivos propietarios. Código © 2026 EduardoRivas25 · CC BY-NC 4.0.</sub>
+</div>

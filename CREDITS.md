@@ -70,6 +70,28 @@ Copia este bloque para cada recurso nuevo:
 - **Fecha de alta:** 2026-12-15
 - **Nota:** el encapuchado es un diseño propio inspirado en el tono de la saga. No usa fotogramas ni arte oficial.
 
+### Imágenes del README (`docs/readme/`)
+
+#### Cabecera, títulos y gráfico
+- **Archivo(s):** `cabecera.svg`, `titulo-*.svg` (10 títulos de sección), `perfil-radar.svg`
+- **Tipo:** imagen
+- **Autor:** EduardoRivas25 (dibujados por código con ayuda de Claude)
+- **Fuente:** propia
+- **Licencia:** la del proyecto (CC BY-NC 4.0)
+- **Cambios:** la cabecera incluye un recorte de `public/images/hero.webp`
+- **Fecha de alta:** 2026-12-15
+- **Nota:** los textos son trazados hechos con las fuentes Orbitron y Saira (OFL 1.1, ver «Fuentes tipográficas»). El radar usa datos calculados con el algoritmo de la app.
+
+#### Capturas y tarjetas de muestra
+- **Archivo(s):** `pantalla-pregunta.webp`, `pantalla-resultado.webp`, `movil-inicio.webp`, `movil-pregunta.webp`, `muestra-historia.webp`, `muestra-vertical.webp`, `muestra-cuadrada.webp`
+- **Tipo:** imagen
+- **Autor:** EduardoRivas25 (capturas de la app y tarjetas exportadas con ella, hechas con ayuda de Claude)
+- **Fuente:** propia
+- **Licencia:** la del proyecto (CC BY-NC 4.0)
+- **Cambios:** reducidas de tamaño y convertidas a WebP
+- **Fecha de alta:** 2026-12-15
+- **Nota:** solo muestran recursos propios. Ninguna incluye imágenes del tráiler.
+
 ### Contenido incrustado
 
 #### Tráiler oficial de Avengers: Doomsday
