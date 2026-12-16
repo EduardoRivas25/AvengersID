@@ -32,3 +32,11 @@ test('un JSON corrupto empieza de cero y conserva una copia', async () => {
   assert.deepEqual((await createStorage(adapter).load()).results, [])
   assert.equal(adapter.data.get('who-are-you:progress:backup'), '{roto')
 })
+
+test('dos cambios simultáneos en la misma sección se suman', async () => {
+  const storage = createStorage(memoryAdapter())
+  const add = (id) => storage.update('results', (results) => [...results, id])
+  const [, second] = await Promise.all([add('1'), add('2')])
+  assert.deepEqual(second, ['1', '2'])
+  assert.deepEqual(await storage.get('results'), ['1', '2'])
+})

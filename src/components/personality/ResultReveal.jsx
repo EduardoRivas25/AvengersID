@@ -6,6 +6,7 @@ import { getCharacter } from '../../data/characters/index.js'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
 import { resultTitle } from '../../utils/resultTitle.js'
 import CardPanel from '../cards/CardPanel.jsx'
+import ProfileChanges from '../minigames/ProfileChanges.jsx'
 import Button from '../ui/Button.jsx'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -36,6 +37,26 @@ function Percentage({ value, delay }) {
         <span className="text-lg text-steel/85">de compatibilidad</span>
       </span>
     </p>
+  )
+}
+
+function MinigamesSection({ result }) {
+  return (
+    <section aria-labelledby="minijuegos" className="border-t border-line">
+      <div className="wrap py-16 lg:py-20">
+        <h2 id="minijuegos" className="display text-[clamp(1.7rem,3.6vw,2.75rem)]">
+          {result.minigames ? 'Lo que cambiaron los minijuegos' : 'Los minijuegos también cuentan'}
+        </h2>
+        {result.minigames ? (
+          <ProfileChanges result={result} className="mt-9" />
+        ) : (
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-steel/85">
+            Este resultado sale solo de tus respuestas. Juega y comprueba si tu perfil aguanta bajo presión.
+          </p>
+        )}
+        <Button to="/minijuegos" variant="outline" className="mt-9">Ir a los minijuegos</Button>
+      </div>
+    </section>
   )
 }
 
@@ -140,6 +161,7 @@ export default function ResultReveal({ result, instant, onRestart }) {
         </div>
       </section>
       <CardPanel ref={cardRef} result={result} />
+      <MinigamesSection result={result} />
     </>
   )
 }

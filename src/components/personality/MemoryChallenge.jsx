@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import LightGrid from '../minigames/LightGrid.jsx'
 import Button from '../ui/Button.jsx'
 
-const CELLS = Array.from({ length: 9 }, (_, index) => index)
 const STEP_MS = 850
 const LIT_MS = 600
 
@@ -54,22 +54,7 @@ export default function MemoryChallenge({ question: { sequence }, value, onAnswe
 
   return (
     <div className="mt-8">
-      <div ref={gridRef} className="mx-auto grid max-w-72 grid-cols-3 gap-3">
-        {CELLS.map((cell) => (
-          <button
-            key={cell}
-            type="button"
-            aria-label={`Casilla ${cell + 1}`}
-            disabled={phase !== 'input'}
-            onClick={() => press(cell)}
-            className={`aspect-square rounded-xl border transition-colors duration-200 disabled:cursor-default ${
-              lit === cell
-                ? 'border-doom-200 bg-doom-400 shadow-[0_0_32px_-4px_var(--color-doom-400)]'
-                : 'border-line bg-surface/85 enabled:border-doom-600 enabled:hover:bg-doom-900'
-            }`}
-          />
-        ))}
-      </div>
+      <LightGrid ref={gridRef} lit={lit} disabled={phase !== 'input'} onPress={press} />
       <p role="status" className="mt-5 text-center text-lg">{status}</p>
       <div className="mt-5 flex min-h-12 justify-center">
         {phase === 'ready' && <Button onClick={() => setPhase('showing')}>Empezar el reto</Button>}

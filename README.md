@@ -6,7 +6,7 @@
 
 <a href="https://doomid-eight.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6%20Abrir-la%20app-23762F?style=for-the-badge&labelColor=0C110E" alt="Abrir la app"></a>
 <a href="#fases"><img src="https://img.shields.io/badge/MVP-listo-23762F?style=for-the-badge&labelColor=0C110E" alt="MVP listo"></a>
-<a href="#fases"><img src="https://img.shields.io/badge/Fases-3%20de%207-1C5E29?style=for-the-badge&labelColor=0C110E" alt="Fases completadas: 3 de 7"></a>
+<a href="#fases"><img src="https://img.shields.io/badge/Fases-4%20de%207-1C5E29?style=for-the-badge&labelColor=0C110E" alt="Fases completadas: 4 de 7"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-CC%20BY--NC%204.0-1C5E29?style=for-the-badge&labelColor=0C110E" alt="Licencia CC BY-NC 4.0"></a>
 <a href="NOTICE.md"><img src="https://img.shields.io/badge/Fan--made-no%20oficial-0D2413?style=for-the-badge&labelColor=0C110E" alt="Proyecto fan-made no oficial"></a>
 
@@ -39,6 +39,7 @@ Responde 18 situaciones, decisiones y retos, y descubre qué personaje del unive
 
 | También incluye | |
 |---|---|
+| 🎮 **Cinco minijuegos** | Guardan tu mejor marca y pueden cambiar tu perfil |
 | 🗂️ **Historial** | Tus resultados se guardan en el navegador. No hace falta registrarse |
 | 🔗 **Página pública** | Cada resultado tiene un enlace que se puede abrir desde cualquier dispositivo |
 | 📱 **Responsive** | Diseño propio para móvil, con su propia ilustración de portada |
@@ -129,7 +130,7 @@ La tarjeta se dibuja a tamaño real fuera de la pantalla y de ahí sale el PNG. 
 
 <h2><a id="fases"></a><img src="docs/readme/titulo-fases.svg" width="100%" alt="Fases"></h2>
 
-El desarrollo avanza por fases. Las secciones de minijuegos y trivia muestran por ahora un aviso de «Próximamente».
+El desarrollo avanza por fases. La sección de trivia muestra por ahora un aviso de «Próximamente».
 
 | Fase | Contenido | Estado |
 |:---:|---|:---:|
@@ -137,7 +138,7 @@ El desarrollo avanza por fases. Las secciones de minijuegos y trivia muestran po
 | **2** | Test de personalidad, catálogo de personajes, algoritmo de compatibilidad y revelación | 🟢 Lista |
 | **3** | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | 🟢 Lista |
 | | 🏁 **Primera versión publicable (MVP)** | |
-| **4** | Cinco minijuegos e integración con el perfil | ⚪ Pendiente |
+| **4** | Cinco minijuegos e integración con el perfil | 🟢 Lista |
 | **5** | Trivia por personaje y por película | ⚪ Pendiente |
 | **6** | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | ⚪ Pendiente |
 | **7** | Crecimiento: Supabase, enlaces cortos, ranking y nuevas categorías | 🔭 Futuro |
@@ -146,28 +147,37 @@ El desarrollo avanza por fases. Las secciones de minijuegos y trivia muestran po
 %%{init: {'theme':'base','themeVariables':{'background':'#050706','primaryColor':'#0d2413','primaryTextColor':'#eaf1ec','primaryBorderColor':'#3ddc63','lineColor':'#3ddc63','secondaryColor':'#141c17','tertiaryColor':'#0c110e','clusterBkg':'#0c110e','clusterBorder':'#23762f','titleColor':'#8dffa8','edgeLabelBackground':'#0c110e'}}}%%
 flowchart LR
   F1["✔ 1<br/>Diseño y landing"] --> F2["✔ 2<br/>Test y personajes"] --> F3["✔ 3<br/>Tarjeta y enlace"] --> M(("MVP"))
-  M -.-> F4["4<br/>Minijuegos"] -.-> F5["5<br/>Trivia"] -.-> F6["6<br/>Expedientes"] -.-> F7["7<br/>Crecimiento"]
+  M --> F4["✔ 4<br/>Minijuegos"] -.-> F5["5<br/>Trivia"] -.-> F6["6<br/>Expedientes"] -.-> F7["7<br/>Crecimiento"]
   classDef lista fill:#23762f,stroke:#8dffa8,color:#ffffff
   classDef meta fill:#3ddc63,stroke:#8dffa8,color:#050706
   classDef pendiente fill:#0c110e,stroke:#4d6354,color:#9aaba0,stroke-dasharray:5 4
-  class F1,F2,F3 lista
+  class F1,F2,F3,F4 lista
   class M meta
-  class F4,F5,F6,F7 pendiente
+  class F5,F6,F7 pendiente
 ```
 
 <details>
-<summary><b>🎮 Los cinco minijuegos de la fase 4</b></summary>
+<summary><b>🎮 Los cinco minijuegos</b></summary>
 <br>
 
-| Minijuego | En qué consiste |
-|---|---|
-| **Desafío de inteligencia** | Acertijos, secuencias, patrones y lógica |
-| **Memoria de S.H.I.E.L.D.** | Reproduce secuencias cada vez más largas |
-| **Reacción bajo presión** | Decisiones rápidas contra reloj |
-| **Estrategia Avengers** | Escenarios tácticos con recursos limitados |
-| **Decisiones del multiverso** | Historias interactivas con consecuencias |
+| Minijuego | En qué consiste | Rasgos que mide |
+|---|---|---|
+| **Rescate en las azoteas** | Plataformas 2D: salta, pisa robots, reúne poderes y fragmentos, rescata civiles y derrota al jefe | Empatía y valentía |
+| **Salto dimensional** | Plataformas y puzles 2D: seis salas en las que cambias de dimensión en pleno salto | Inteligencia, adaptabilidad y creatividad |
+| **Último bastión** | Defensa por carriles: cinco aliados, dos poderes y seis oleadas | Estrategia, liderazgo y lealtad |
+| **Vuelo de combate** | Vuelo 3D entre rascacielos: aros, drones, turbo y una nave nodriza | Valentía y adaptabilidad |
+| **Arena de poderes** | Combate 3D con rayo, disco, onda e impulso: alternarlos sube el combo | Creatividad, valentía y estrategia |
 
-Sus resultados se sumarán a tu perfil de personalidad.
+Cada partida da una marca de 0 a 100 en los rasgos que mide. En la página de minijuegos ves cómo cambiaría tu último resultado, rasgo a rasgo, y decides si guardarlo. El resultado anterior se conserva.
+
+- Con todos los juegos que miden un rasgo jugados, los minijuegos pesan un **25 %** y el test, un **75 %**. El peso se cambia en [`scoring.js`](src/utils/scoring.js).
+- Cuenta tu mejor partida de cada juego.
+- Los protagoniza un equipo original (Faro, Brisa, Cantil, Urdimbre y Savia) contra Nadir. Sus fichas están en [`team.js`](src/data/minigames/team.js).
+- Se juegan con teclado (WASD o flechas), ratón, mando de consola o controles táctiles, y se pausan si sales de la ventana.
+- Las teclas de cada acción se cambian en la portada del juego o en la pausa, y se recuerdan.
+- Hay tres dificultades. En fácil la puntuación y las marcas se quedan en el 85 % y en difícil suman un 15 %. Se ajustan en [`difficulty.js`](src/games/difficulty.js).
+- Los gráficos y los sonidos se generan por código. Los juegos 3D usan Three.js, que solo se descarga al abrirlos.
+- La ficha de cada juego está en [`src/data/minigames/`](src/data/minigames). Sus reglas (`logic.js`) y su dibujo (`view.js`), en [`src/games/`](src/games).
 
 </details>
 
@@ -209,7 +219,7 @@ La app queda en `http://localhost:5173`.
 | `pnpm build` | Compila para producción en `dist/` |
 | `pnpm preview` | Previsualiza la compilación |
 | `pnpm lint` | Revisa el código con ESLint |
-| `pnpm test` | Prueba la puntuación, la compatibilidad, el almacenamiento y los códigos de resultado |
+| `pnpm test` | Prueba la puntuación, la compatibilidad, los minijuegos, el almacenamiento y los códigos de resultado |
 
 **Despliegue.** Las rutas como `/r/<código>` se resuelven en el navegador, así que el servidor debe devolver `index.html` para cualquier dirección que no sea un archivo. En Vercel ya lo hace [`vercel.json`](vercel.json). En otro alojamiento hay que configurar la regla equivalente.
 
@@ -221,10 +231,11 @@ flowchart TB
   subgraph UI["🖥️ Interfaz"]
     P["pages/"] --> C["components/"]
   end
-  H["hooks/<br/>estado del test y de la tarjeta"]
+  H["hooks/<br/>estado del test, los juegos y la tarjeta"]
   subgraph L["🧠 Lógica"]
-    U["utils/<br/>puntuación, compatibilidad, códigos"]
-    D["data/<br/>personajes, preguntas"]
+    U["utils/<br/>puntuación, compatibilidad, marcas de los juegos"]
+    D["data/<br/>personajes, preguntas, minijuegos"]
+    G["games/<br/>motor, reglas y dibujo de los juegos"]
   end
   subgraph S["🔌 Servicios"]
     ST["storage/"]
@@ -233,6 +244,7 @@ flowchart TB
   end
   C --> H
   H --> U --> D
+  H --> G
   H --> S
   ST --> LS[("LocalStorage")]
   ST -.->|"fase 7"| SB[("Supabase")]
@@ -257,15 +269,16 @@ src/
     layout/       # Barra de navegación, navegación móvil, pie con aviso legal
     home/         # Hero, partículas, secciones de la landing
     personality/  # Test: preguntas, retos y revelación
-    minigames/    # Viñetas de los minijuegos (la lógica llega en la fase 4)
+    minigames/    # Marco común de los juegos, controles táctiles y su efecto en el perfil
     cards/        # La tarjeta y su panel de exportación
     ui/           # Botones, paneles, insignias, barras, avisos
   pages/          # Una página por sección y la página pública de resultados
-  data/           # Personajes, preguntas, formatos y textos legales
-  hooks/          # Estado del test, imagen de la tarjeta, avisos
+  data/           # Personajes, preguntas, minijuegos, formatos y textos legales
+  games/          # Los cinco juegos (reglas y dibujo) y su motor: controles, sonido, físicas y efectos
+  hooks/          # Estado del test y de los juegos, pausa, avisos
   services/       # Almacenamiento, exportación de imágenes, compartir
   styles/         # Colores, fuentes y animaciones
-  utils/          # Puntuación, compatibilidad, códigos de resultado
+  utils/          # Puntuación, compatibilidad, marcas de los juegos, códigos
 public/
   characters/     # Imágenes de personajes (sustituibles sin tocar código)
   images/         # Fondos e ilustraciones de las secciones
@@ -284,6 +297,7 @@ Más adelante se añadirán `components/trivia/` y `components/profile/`.
 |---|---|
 | [React](https://react.dev) 19 + [Vite](https://vite.dev) | Interfaz y compilación, en JavaScript |
 | [React Router](https://reactrouter.com) | Navegación entre secciones |
+| [Three.js](https://threejs.org) | Los dos minijuegos en 3D |
 | [Tailwind CSS](https://tailwindcss.com) v4 | Estilos |
 | [Framer Motion](https://motion.dev) | Animaciones |
 | [Lucide React](https://lucide.dev) | Iconos |

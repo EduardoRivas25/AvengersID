@@ -1,30 +1,17 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import SectionPage from '../components/layout/SectionPage.jsx'
 import Button from '../components/ui/Button.jsx'
 import Panel from '../components/ui/Panel.jsx'
 import ProgressBar from '../components/ui/ProgressBar.jsx'
 import { getCharacter } from '../data/characters/index.js'
-import { MINIGAMES } from '../data/minigames.js'
-import { storage } from '../services/storage/index.js'
+import { MINIGAMES } from '../data/minigames/index.js'
+import { useProgress } from '../hooks/useProgress.js'
 
 const formatDate = new Intl.DateTimeFormat('es', { dateStyle: 'long' })
 
 export default function Results() {
-  const [data, setData] = useState(null)
-
-  useEffect(() => {
-    let active = true
-    storage.load().then((loaded) => {
-      if (active) setData(loaded)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-
-  // Se ignoran los resultados de personajes que ya no estén en el catálogo.
-  const results = (data?.results ?? []).filter(({ characterId }) => getCharacter(characterId))
+  const data = useProgress()
+  const results = data?.results ?? []
   const empty = data !== null && results.length === 0
 
   return (
@@ -39,7 +26,7 @@ export default function Results() {
     >
       {results.length > 0 && (
         <Panel as="ul" className="mt-9 max-h-96 divide-y divide-line overflow-y-auto backdrop-blur-md">
-          {results.map(({ id, characterId, compatibility, alias, date }) => {
+          {results.map(({ id, characterId, compatibility, alias, date, minigames }) => {
             const { name, image } = getCharacter(characterId)
             return (
               <li key={id}>
@@ -54,6 +41,7 @@ export default function Results() {
                     <span className="block text-sm break-words text-muted">
                       {alias && `${alias}, `}
                       {formatDate.format(new Date(date))}
+                      {minigames && ', con minijuegos'}
                     </span>
                   </span>
                   <span className="text-xl font-semibold text-doom-200 tabular-nums">{compatibility}%</span>
@@ -69,7 +57,13 @@ export default function Results() {
           value={Object.keys(data?.minigames ?? {}).length}
           max={MINIGAMES.length}
         />
-        <p className="mt-5 text-sm leading-relaxed text-muted">
+        <Link
+          to="/minijuegos"
+          className="mt-3 inline-flex min-h-11 items-center text-doom-200 underline decoration-doom-600 underline-offset-4 hover:decoration-doom-200"
+        >
+          Jugar y ver mis marcas
+        </Link>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
           Tu progreso se guarda solo en este navegador. Si borras sus datos, también se borra el expediente.
         </p>
       </Panel>

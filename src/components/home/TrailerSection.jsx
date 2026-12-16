@@ -1,22 +1,36 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { Pause, Play } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { TRAILER } from '../../data/trailer.js'
 import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 import RevealHeading from '../ui/RevealHeading.jsx'
 import TrailerBackground from './TrailerBackground.jsx'
 
+// El reproductor tarda varios segundos en arrancar, así que se prepara en cuanto la página termina de
+// cargar, sin competir con la portada, en vez de esperar a que la persona llegue a la sección.
+function usePageLoaded() {
+  const [loaded, setLoaded] = useState(() => document.readyState === 'complete')
+  useEffect(() => {
+    if (loaded) return
+    const onLoad = () => setLoaded(true)
+    window.addEventListener('load', onLoad)
+    return () => window.removeEventListener('load', onLoad)
+  }, [loaded])
+  return loaded
+}
+
 export default function TrailerSection() {
   const ref = useRef(null)
   const reduced = useReducedMotion()
+  const pageLoaded = usePageLoaded()
   const near = useInView(ref, { once: true, margin: '400px 0px' })
   const inView = useInView(ref)
   // Hasta que la persona elige, el fondo se mueve solo, salvo con «reducir movimiento» o ahorro de datos.
   const [choice, setChoice] = useState(null)
   const wanted = choice ?? !(reduced || navigator.connection?.saveData)
   const [started, setStarted] = useState(false)
-  if (near && wanted && !started) setStarted(true)
+  if ((pageLoaded || near) && wanted && !started) setStarted(true)
 
   return (
     <section
@@ -25,7 +39,17 @@ export default function TrailerSection() {
       className="relative isolate flex min-h-[34rem] scroll-mt-18 items-end overflow-hidden border-y border-line lg:min-h-svh"
     >
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(70%_80%_at_50%_100%,var(--color-doom-700),var(--color-doom-900)_45%,var(--color-void))]">
-        {started && <TrailerBackground playing={wanted && inView} />}
+        {/* Mismo encuadre que el video, para que el relevo no dé un salto. */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden [container-type:size]">
+          <img
+            src={TRAILER.posterUrl}
+            alt=""
+            fetchPriority="low"
+            onError={(event) => { event.currentTarget.hidden = true }}
+            className="absolute top-1/2 left-1/2 aspect-video w-[max(100cqw,241.78cqh)] max-w-none -translate-1/2"
+          />
+        </div>
+        {started && <TrailerBackground playing={wanted} inView={inView} />}
       </div>
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/30 to-void/20" />
       <div className="wrap pt-28 pb-16 text-center lg:pb-20">

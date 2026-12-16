@@ -6,8 +6,10 @@ import { buildProfile, catalogScale, topAttributes } from './scoring.js'
 const SCALE = catalogScale(CHARACTERS)
 
 // Une cuestionario, puntuación y catálogo. Sin azar: las mismas respuestas dan el mismo resultado.
-export function evaluateAnswers(answers) {
-  const profile = buildProfile(answers, QUESTIONS, SCALE)
+export const evaluateAnswers = (answers) => evaluateProfile(buildProfile(answers, QUESTIONS, SCALE))
+
+// Resultado que corresponde a un perfil ya calculado.
+export function evaluateProfile(profile) {
   const [main, ...others] = rankCharacters(profile, CHARACTERS)
   return {
     characterId: main.id,

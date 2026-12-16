@@ -6,11 +6,14 @@ const PLAYING = 1
 const REWIND_SECONDS = 1.5
 // Al arrancar, YouTube enseña sus botones unos segundos. El video aparece cuando ya se han ido.
 const SETTLE_MS = 4000
+// Pausar y reanudar vuelve a sacar esos botones, así que fuera de pantalla no se pausa: va a cámara lenta,
+// que apenas avanza ni descarga, y al llegar a la sección el video ya está en marcha.
+const IDLE_RATE = 0.25
 
 // Reproductor de YouTube como fondo: sin sonido, en bucle y sin controles. Se habla con él por
 // postMessage, que es lo que usa su API, sin cargar ningún script externo en la página.
-// Solo se muestra mientras reproduce; en pausa, cargando o bloqueado queda el fondo propio.
-export default function TrailerBackground({ playing }) {
+// Solo se muestra mientras reproduce; en pausa, cargando o bloqueado queda el fotograma de fondo.
+export default function TrailerBackground({ playing, inView }) {
   const iframeRef = useRef(null)
   const [visible, setVisible] = useState(false)
   const [ready, setReady] = useState(false)
@@ -64,6 +67,13 @@ export default function TrailerBackground({ playing }) {
       TRAILER.embedOrigin,
     )
   }, [playing, ready])
+
+  useEffect(() => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [inView ? 1 : IDLE_RATE] }),
+      TRAILER.embedOrigin,
+    )
+  }, [inView, ready])
 
   return (
     <div aria-hidden="true" inert className="pointer-events-none absolute inset-0 overflow-hidden [container-type:size]">

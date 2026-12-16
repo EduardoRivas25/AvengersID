@@ -22,19 +22,26 @@ export function createStorage(adapter = localStorageAdapter) {
     return createEmptyData()
   }
 
+  // Cambia una sección a partir de su valor actual y devuelve el nuevo. Leer y escribir van en
+  // el mismo turno de la fila, así que no se pierde lo que se guarde a la vez.
+  function update(section, change) {
+    const write = queue.then(async () => {
+      const data = await load()
+      const value = change(data[section])
+      await adapter.write(KEY, JSON.stringify({ version: SCHEMA_VERSION, data: { ...data, [section]: value } }))
+      return value
+    })
+    queue = write.catch(() => {})
+    return write
+  }
+
   return {
     load,
     async get(section) {
       return (await load())[section]
     },
-    set(section, value) {
-      const write = queue.then(async () => {
-        const data = { ...(await load()), [section]: value }
-        await adapter.write(KEY, JSON.stringify({ version: SCHEMA_VERSION, data }))
-      })
-      queue = write.catch(() => {})
-      return write
-    },
+    set: (section, value) => update(section, () => value),
+    update,
     clear: () => adapter.remove(KEY),
   }
 }

@@ -3,9 +3,10 @@ export const SCHEMA_VERSION = 1
 export const createEmptyData = () => ({
   results: [], // Resultados del test, del más reciente al más antiguo.
   personality: null, // Test a medias: { alias, index, answers }.
-  minigames: {},
+  minigames: {}, // Por juego: { plays, best, last }.
   trivia: {},
   achievements: [],
+  settings: {}, // { muted }: si los juegos van sin sonido.
 })
 
 // migrations[n] convierte los datos de la versión n a la n + 1.

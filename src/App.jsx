@@ -3,13 +3,16 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
-import Minigames from './pages/Minigames.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Results from './pages/Results.jsx'
 import Trivia from './pages/Trivia.jsx'
 
 const Discover = lazy(() => import('./pages/Discover.jsx'))
+const Minigame = lazy(() => import('./pages/Minigame.jsx'))
+const Minigames = lazy(() => import('./pages/Minigames.jsx'))
 const PublicResult = lazy(() => import('./pages/PublicResult.jsx'))
+
+const deferred = (page) => <Suspense fallback={<div className="min-h-svh" />}>{page}</Suspense>
 
 export default function App() {
   return (
@@ -17,11 +20,12 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="descubre" element={<Suspense fallback={<div className="min-h-svh" />}><Discover /></Suspense>} />
-          <Route path="minijuegos" element={<Minigames />} />
+          <Route path="descubre" element={deferred(<Discover />)} />
+          <Route path="minijuegos" element={deferred(<Minigames />)} />
+          <Route path="minijuegos/:juego" element={deferred(<Minigame />)} />
           <Route path="trivia" element={<Trivia />} />
           <Route path="resultados" element={<Results />} />
-          <Route path="r/:codigo" element={<Suspense fallback={<div className="min-h-svh" />}><PublicResult /></Suspense>} />
+          <Route path="r/:codigo" element={deferred(<PublicResult />)} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

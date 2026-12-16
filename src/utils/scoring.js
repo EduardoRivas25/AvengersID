@@ -1,7 +1,11 @@
 import { ATTRIBUTES } from '../data/attributes.js'
 
-// Peso de cada tipo de pregunta en el perfil. Los minijuegos se añadirán aquí en la fase 4.
+// Peso de cada tipo de pregunta en el perfil del test.
 export const SOURCE_WEIGHTS = { situation: 0.6, story: 0.2, skill: 0.2 }
+
+// Peso de los minijuegos frente al test cuando se han jugado todos los que miden un atributo.
+// El reparto entre preguntas no cambia, así que jugar solo mueve los atributos que se miden.
+export const MINIGAME_WEIGHT = 0.25
 
 const IDS = ATTRIBUTES.map(({ id }) => id)
 const clamp = (value) => Math.min(100, Math.max(0, value))

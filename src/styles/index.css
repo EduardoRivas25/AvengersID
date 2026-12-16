@@ -183,36 +183,10 @@
   }
 }
 
-/* Miniaturas de los minijuegos */
-.vg-solve { animation: vg-solve 4s ease-in-out infinite; }
-.vg-light { animation: vg-light 4s ease-in-out infinite backwards; }
-.vg-clock { animation: vg-clock 4s linear infinite; }
-.vg-beat { animation: vg-beat 2s ease-in-out infinite; }
-.vg-advance { animation: vg-advance 1.6s linear infinite; }
-.vg-branch { animation: vg-branch 4.8s ease-in-out infinite backwards; }
-@keyframes vg-solve {
-  0%, 30% { opacity: 0; }
-  50%, 88% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes vg-light {
-  0%, 24%, 100% { opacity: 0; }
-  8%, 14% { opacity: 1; }
-}
-@keyframes vg-clock {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: 100; }
-}
-@keyframes vg-beat {
-  50% { opacity: 0.45; }
-}
-@keyframes vg-advance {
-  to { stroke-dashoffset: -22; }
-}
-@keyframes vg-branch {
-  0% { stroke-dashoffset: 100; opacity: 1; }
-  30%, 45% { stroke-dashoffset: 0; opacity: 1; }
-  60%, 100% { stroke-dashoffset: 0; opacity: 0; }
+/* Avisos en mitad de una partida */
+.game-banner { animation: game-banner 0.45s var(--ease-out-soft); }
+@keyframes game-banner {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
 }
 
 /* Menú móvil: diálogo nativo a pantalla completa */
