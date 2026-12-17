@@ -130,7 +130,7 @@ La tarjeta se dibuja a tamaño real fuera de la pantalla y de ahí sale el PNG. 
 
 <h2><a id="fases"></a><img src="docs/readme/titulo-fases.svg" width="100%" alt="Fases"></h2>
 
-El desarrollo avanza por fases. La sección de trivia muestra por ahora un aviso de «Próximamente».
+El desarrollo avanza por fases. La trivia ya está jugable con sus primeras categorías.
 
 | Fase | Contenido | Estado |
 |:---:|---|:---:|
@@ -139,7 +139,7 @@ El desarrollo avanza por fases. La sección de trivia muestra por ahora un aviso
 | **3** | Tarjeta personalizada, exportación PNG, compartir y página pública de resultados | 🟢 Lista |
 | | 🏁 **Primera versión publicable (MVP)** | |
 | **4** | Cinco minijuegos e integración con el perfil | 🟢 Lista |
-| **5** | Trivia por personaje y por película | ⚪ Pendiente |
+| **5** | Trivia por personaje y por película | 🟡 En curso: 4 películas y 3 personajes |
 | **6** | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | ⚪ Pendiente |
 | **7** | Crecimiento: Supabase, enlaces cortos, ranking y nuevas categorías | 🔭 Futuro |
 
@@ -185,10 +185,13 @@ Cada partida da una marca de 0 a 100 en los rasgos que mide. En la página de mi
 <summary><b>❓ La trivia de la fase 5</b></summary>
 <br>
 
-- **Por personaje:** Iron Man, Capitán América, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch y Loki.
 - **Por película:** The Avengers (2012), Avengers: Era de Ultrón, Avengers: Infinity War y Avengers: Endgame, con aviso de spoilers.
-- **Tres dificultades:** RECLUTA (5 preguntas), VENGADOR (10) y LEYENDA (15).
-- Cada pregunta indicará su fuente y pasará una revisión antes de publicarse.
+- **Por personaje:** Iron Man, Capitán América y Thor. Faltan Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Scarlet Witch y Loki.
+- **Tres dificultades:** RECLUTA (3 preguntas), VENGADOR (5) y LEYENDA (7). Cada una saca sus preguntas de un grupo propio (5, 10 y 15 por categoría), así que repetir no da siempre las mismas.
+- Tras cada respuesta se ve la explicación y su fuente (película y escena). Al final, un repaso, el tiempo y un rango.
+- Se guarda la mejor marca de cada categoría y dificultad: más aciertos y, si empatan, menos tiempo.
+- Cada categoría es un archivo en [`src/data/trivia/`](src/data/trivia) y se carga sola. `npm run trivia:validar` comprueba el banco (también lo hace `npm test`).
+- Solo se publican las preguntas con `reviewed: true`.
 
 </details>
 
@@ -287,7 +290,7 @@ docs/
   readme/         # Cabecera, títulos, gráfico y capturas de este README
 ```
 
-Más adelante se añadirán `components/trivia/` y `components/profile/`.
+Más adelante se añadirá `components/profile/`.
 
 </details>
 
@@ -335,6 +338,8 @@ Cada imagen, icono, fuente o recurso de terceros debe registrarse en [CREDITS.md
 ### ✍️ Contribuir con trivia
 
 Cada pregunta de trivia debe tener cuatro opciones, una sola respuesta correcta, una explicación breve y una fuente verificable (película y escena). Las preguntas ambiguas o dudosas se descartan.
+
+Añade la pregunta al archivo de su categoría en [`src/data/trivia/`](src/data/trivia) y pasa `npm run trivia:validar` antes de enviarla.
 
 <h2><a id="licencia"></a><img src="docs/readme/titulo-licencia.svg" width="100%" alt="Licencia"></h2>
 

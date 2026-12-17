@@ -14,6 +14,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "node --test",
+    "trivia:validar": "node scripts/validate-trivia.js",
     "preview": "vite preview"
   },
   "dependencies": {
