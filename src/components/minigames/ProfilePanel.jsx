@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { getCharacter } from '../../data/characters/index.js'
+import { reportEvent } from '../../services/achievements/index.js'
 import { storage } from '../../services/storage/index.js'
 import { recalculate } from '../../utils/minigameProfile.js'
 import Button from '../ui/Button.jsx'
@@ -58,6 +59,7 @@ export default function ProfilePanel({ results, records }) {
     setSaving(true)
     const updated = recalculate(last, records, Date.now())
     await storage.update('results', (stored) => [updated, ...stored])
+    await reportEvent('test')
     navigate('/descubre', { state: { resultId: updated.id } })
   }
 

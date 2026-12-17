@@ -140,20 +140,20 @@ El desarrollo avanza por fases. La trivia ya está jugable con sus primeras cate
 | | 🏁 **Primera versión publicable (MVP)** | |
 | **4** | Cinco minijuegos e integración con el perfil | 🟢 Lista |
 | **5** | Trivia por personaje y por película | 🟡 En curso: 4 películas y 3 personajes |
-| **6** | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | ⚪ Pendiente |
+| **6** | Expedientes de S.H.I.E.L.D., logros, estadísticas, historial y pruebas generales | 🟢 Lista |
 | **7** | Crecimiento: Supabase, enlaces cortos, ranking y nuevas categorías | 🔭 Futuro |
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#050706','primaryColor':'#0d2413','primaryTextColor':'#eaf1ec','primaryBorderColor':'#3ddc63','lineColor':'#3ddc63','secondaryColor':'#141c17','tertiaryColor':'#0c110e','clusterBkg':'#0c110e','clusterBorder':'#23762f','titleColor':'#8dffa8','edgeLabelBackground':'#0c110e'}}}%%
 flowchart LR
   F1["✔ 1<br/>Diseño y landing"] --> F2["✔ 2<br/>Test y personajes"] --> F3["✔ 3<br/>Tarjeta y enlace"] --> M(("MVP"))
-  M --> F4["✔ 4<br/>Minijuegos"] -.-> F5["5<br/>Trivia"] -.-> F6["6<br/>Expedientes"] -.-> F7["7<br/>Crecimiento"]
+  M --> F4["✔ 4<br/>Minijuegos"] -.-> F5["5<br/>Trivia"] -.-> F6["✔ 6<br/>Expedientes"] -.-> F7["7<br/>Crecimiento"]
   classDef lista fill:#23762f,stroke:#8dffa8,color:#ffffff
   classDef meta fill:#3ddc63,stroke:#8dffa8,color:#050706
   classDef pendiente fill:#0c110e,stroke:#4d6354,color:#9aaba0,stroke-dasharray:5 4
-  class F1,F2,F3,F4 lista
+  class F1,F2,F3,F4,F6 lista
   class M meta
-  class F5,F6,F7 pendiente
+  class F5,F7 pendiente
 ```
 
 <details>
@@ -199,7 +199,15 @@ Cada partida da una marca de 0 a 100 en los rasgos que mide. En la página de mi
 <summary><b>🗄️ Los expedientes de S.H.I.E.L.D. de la fase 6</b></summary>
 <br>
 
-Tu perfil completo: el personaje descubierto, el historial de resultados, los minijuegos completados, las puntuaciones de trivia, las insignias y tus estadísticas. Se guardará en el navegador, sin registro.
+En **Mis resultados** está tu perfil completo, guardado en el navegador y sin registro:
+
+- **Personaje descubierto:** el último resultado, con acceso directo a su tarjeta.
+- **Estadísticas:** tests, personajes distintos, minijuegos completados, partidas, aciertos y plenos de trivia e insignias.
+- **Historial, minijuegos y trivia:** cada resultado, la mejor y la última marca de cada juego, y la mejor marca de cada categoría y dificultad (partidas cortas de 3, 5 o 7 preguntas).
+- **Insignias:** 13 logros definidos en [`achievements.js`](src/data/achievements.js). Cada uno dice con qué suceso se comprueba (test, minijuego o trivia); se desbloquean una sola vez, se anuncian con un aviso y no se pierden. Al abrir el expediente se repasan en silencio, así que cuenta también lo jugado antes.
+- **Tus datos:** exportar una copia en JSON, importarla en otro navegador o borrar el progreso (los ajustes de los juegos se conservan). Importar y borrar piden confirmación.
+- **Datos dañados:** si LocalStorage tiene un JSON roto o de una versión futura, se guarda una copia aparte y se empieza de cero. Los datos de versiones anteriores se migran, y un dato roto se descarta sección a sección sin perder el resto.
+- Cada estado vacío tiene su explicación y un paso siguiente.
 
 </details>
 
@@ -274,6 +282,7 @@ src/
     personality/  # Test: preguntas, retos y revelación
     minigames/    # Marco común de los juegos, controles táctiles y su efecto en el perfil
     cards/        # La tarjeta y su panel de exportación
+    profile/      # Expediente: ficha, estadísticas, historial, insignias y tus datos
     ui/           # Botones, paneles, insignias, barras, avisos
   pages/          # Una página por sección y la página pública de resultados
   data/           # Personajes, preguntas, minijuegos, formatos y textos legales
@@ -290,7 +299,6 @@ docs/
   readme/         # Cabecera, títulos, gráfico y capturas de este README
 ```
 
-Más adelante se añadirá `components/profile/`.
 
 </details>
 

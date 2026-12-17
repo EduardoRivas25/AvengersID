@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from 'react'
+import { reportEvent } from '../services/achievements/index.js'
 import { storage } from '../services/storage/index.js'
 import { initialTest, testReducer } from '../utils/personalityTest.js'
 
@@ -7,6 +8,7 @@ async function saveResult(result) {
   if (results.some(({ id }) => id === result.id)) return
   await storage.set('results', [result, ...results])
   await storage.set('personality', null)
+  await reportEvent('test')
 }
 
 // Conecta el estado del test con el almacenamiento: recupera lo pendiente y guarda cada paso.

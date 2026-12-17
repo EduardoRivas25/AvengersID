@@ -1,9 +1,10 @@
 import { localStorageAdapter } from './localStorageAdapter.js'
-import { createEmptyData, migrate, SCHEMA_VERSION } from './schema.js'
+import { createEmptyData, migrate, sanitize, SCHEMA_VERSION } from './schema.js'
 
-const KEY = 'who-are-you:progress'
+export const STORAGE_KEY = 'who-are-you:progress'
 
 export function createStorage(adapter = localStorageAdapter) {
+  const KEY = STORAGE_KEY
   // Las escrituras van en fila para que dos seguidas no se pisen.
   let queue = Promise.resolve()
 
@@ -22,17 +23,24 @@ export function createStorage(adapter = localStorageAdapter) {
     return createEmptyData()
   }
 
-  // Cambia una sección a partir de su valor actual y devuelve el nuevo. Leer y escribir van en
-  // el mismo turno de la fila, así que no se pierde lo que se guarde a la vez.
+  const save = (data) => adapter.write(KEY, JSON.stringify({ version: SCHEMA_VERSION, data }))
+
+  // Pone una tarea en la fila: lee, cambia y escribe en el mismo turno.
+  function enqueue(task) {
+    const run = queue.then(task)
+    queue = run.catch(() => {})
+    return run
+  }
+
+  // Cambia una sección a partir de su valor actual y devuelve el nuevo. `change` recibe también
+  // todos los datos, ya al día, por si el cambio depende de otras secciones (como las insignias).
   function update(section, change) {
-    const write = queue.then(async () => {
+    return enqueue(async () => {
       const data = await load()
-      const value = change(data[section])
-      await adapter.write(KEY, JSON.stringify({ version: SCHEMA_VERSION, data: { ...data, [section]: value } }))
+      const value = change(data[section], data)
+      await save({ ...data, [section]: value })
       return value
     })
-    queue = write.catch(() => {})
-    return write
   }
 
   return {
@@ -42,7 +50,20 @@ export function createStorage(adapter = localStorageAdapter) {
     },
     set: (section, value) => update(section, () => value),
     update,
-    clear: () => adapter.remove(KEY),
+    // Sustituye todo el progreso, por ejemplo al importar una copia. Devuelve lo guardado.
+    replace: (data) =>
+      enqueue(async () => {
+        const clean = sanitize(data)
+        await save(clean)
+        return clean
+      }),
+    // Borra el progreso pero conserva los ajustes de los juegos (sonido, dificultad y teclas).
+    clearProgress: () =>
+      enqueue(async () => {
+        const { settings } = await load()
+        await save({ ...createEmptyData(), settings })
+      }),
+    clear: () => enqueue(() => adapter.remove(KEY)),
   }
 }
 

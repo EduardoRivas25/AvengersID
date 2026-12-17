@@ -4,12 +4,12 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
-import Results from './pages/Results.jsx'
 
 const Discover = lazy(() => import('./pages/Discover.jsx'))
 const Minigame = lazy(() => import('./pages/Minigame.jsx'))
 const Minigames = lazy(() => import('./pages/Minigames.jsx'))
 const PublicResult = lazy(() => import('./pages/PublicResult.jsx'))
+const Results = lazy(() => import('./pages/Results.jsx'))
 const Trivia = lazy(() => import('./pages/Trivia.jsx'))
 const TriviaCategory = lazy(() => import('./pages/TriviaCategory.jsx'))
 
@@ -26,7 +26,7 @@ export default function App() {
           <Route path="minijuegos/:juego" element={deferred(<Minigame />)} />
           <Route path="trivia" element={deferred(<Trivia />)} />
           <Route path="trivia/:categoria" element={deferred(<TriviaCategory />)} />
-          <Route path="resultados" element={<Results />} />
+          <Route path="resultados" element={deferred(<Results />)} />
           <Route path="r/:codigo" element={deferred(<PublicResult />)} />
           <Route path="*" element={<NotFound />} />
         </Route>

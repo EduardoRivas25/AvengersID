@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { adjustOutcome } from '../games/difficulty.js'
+import { reportEvent } from '../services/achievements/index.js'
 import { storage } from '../services/storage/index.js'
 import { addPlay, createPlay, validRecords } from '../utils/minigameRecords.js'
 
@@ -29,6 +30,8 @@ export function useMinigame(game) {
       ...stored,
       [game.id]: addPlay(validRecords(stored)[game.id], play),
     }))
+    // Va detrás de la partida en la fila del almacenamiento, así que ya la cuenta.
+    reportEvent('minigame')
   }
 
   return { ...state, record, start, leave, finish }

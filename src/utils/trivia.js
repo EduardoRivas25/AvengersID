@@ -69,3 +69,6 @@ export function formatSeconds(seconds) {
   if (whole < 60) return `${whole} s`
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
 }
+
+// Comprueba un registro suelto, sin saber qué categorías existen (para estadísticas e insignias).
+export const isTriviaRecord = isRecord

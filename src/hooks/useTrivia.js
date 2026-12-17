@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { TRIVIA_CATEGORIES } from '../data/trivia/index.js'
+import { reportEvent } from '../services/achievements/index.js'
 import { storage } from '../services/storage/index.js'
 import { addTriviaPlay, createRound, createTriviaPlay, validTriviaRecords } from '../utils/trivia.js'
 
@@ -80,6 +81,7 @@ export function useTrivia(category) {
       const saved = validTriviaRecords(stored, [category.id])[category.id]?.[current.level]
       return { ...stored, [category.id]: { ...stored?.[category.id], [current.level]: addTriviaPlay(saved, play) } }
     })
+    reportEvent('trivia')
     return { ...current, phase: 'summary', play }
   }
 
